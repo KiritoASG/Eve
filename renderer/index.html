@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eve - Asistente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NOTCH: Siempre visible en la parte superior -->
+  <div class="notch-wrapper" id="notchWrapper">
+    <div class="notch" id="notch">
+      <svg class="notch-shell" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H220V20Q220 40 200 40H20Q0 40 0 20V0Z" />
+      </svg>
+      <svg class="notch-focus-progress" id="notchFocusProgress" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+        <path class="notch-focus-line" id="notchFocusLine" d="M0 0V20Q0 40 20 40H200Q220 40 220 20V0" pathLength="100" />
+      </svg>
+      <div class="notch-mascot" id="notchMascot">
+        <div class="mascot-face attentive" id="mascotFace">
+          <img class="mascot-body" src="assets/eve/eve-body.svg" alt="">
+          <div class="mascot-eyes">
+            <div class="eye left-eye">
+              <div class="pupil"></div>
+            </div>
+            <div class="eye right-eye">
+              <div class="pupil"></div>
+            </div>
+          </div>
+          <div class="mascot-mouth" id="mascotMouth"></div>
+        </div>
+      </div>
+      <div class="notch-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="notch-voice-wave" id="notchVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="status-text" id="statusText">Listo</span>
+      </div>
+      <button class="notch-voice-button" id="notchVoiceBtn" type="button" aria-label="Hablar con Eve sin abrir el panel" title="Hablar con Eve">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+      </button>
+      <div class="notch-alert-badge" id="alertBadge">
+        <span class="alert-mark" aria-hidden="true">!</span>
+        <span id="alertText">Recordatorio</span>
+      </div>
+      <!-- El panel comparte la misma superficie: la isla se expande para abrirlo. -->
+      <div class="panel" id="panel">
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">Eve</span>
+        <button class="close-btn" id="closeBtn" title="Cerrar panel">✕</button>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active" data-section="inicio">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-7h-5v7h-6z"/></svg></span>
+          <span class="nav-text">Inicio</span>
+        </li>
+        <li class="nav-item" data-section="tareas">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16.5 9"/></svg></span>
+          <span class="nav-text">Tareas</span>
+        </li>
+        <li class="nav-item" data-section="habitos">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5M12 8a4 4 0 1 0 4 4"/></svg></span>
+          <span class="nav-text">Hábitos</span>
+        </li>
+        <li class="nav-item" data-section="enfoque">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v3M22.5 12h-3M12 22.5v-3M1.5 12h3"/></svg></span>
+          <span class="nav-text">Enfoque</span>
+        </li>
+        <li class="nav-item" data-section="correo">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <span class="nav-text">Correo</span>
+        </li>
+        <li class="nav-item" data-section="micpc">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 8h6"/></svg></span>
+          <span class="nav-text">Mi PC</span>
+        </li>
+        <li class="nav-item" data-section="ajustes">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>
+          <span class="nav-text">Ajustes</span>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <!-- INICIO: entrada principal para hablar con Eve -->
+      <section id="inicio" class="section active">
+        <div class="dashboard">
+          <div class="home-welcome">
+            <p class="section-eyebrow">TU ASISTENTE</p>
+            <h1 class="dashboard-title">Buenas tardes</h1>
+            <p class="dashboard-subtitle">¿Qué hacemos hoy?</p>
+          </div>
+
+          <div class="quick-input-wrapper">
+            <div class="quick-input" id="quickInputForm">
+              <input type="text" id="quickInput" placeholder="Pídele algo a Eve..." aria-label="Escribe un mensaje para Eve" />
+              <button class="voice-button" id="voiceBtn" type="button" aria-label="Hablar con Eve" title="Hablar con Eve">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+              </button>
+              <button id="quickSendBtn" aria-label="Enviar mensaje" title="Enviar mensaje">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg>
+              </button>
+            </div>
+            <div class="voice-status" id="voiceStatus" aria-live="polite" hidden>
+              <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="voiceStatusText">Escuchando</span>
+              <button id="voiceStopBtn" type="button">Detener</button>
+            </div>
+          </div>
+
+          <div class="quick-shortcuts" aria-label="Ideas para pedirle a Eve">
+            <button class="shortcut-btn" data-quick="Anota una tarea: comprar pan">Anota una tarea</button>
+            <button class="shortcut-btn" data-quick="Enfócate 25 minutos">Enfócate 25 min</button>
+            <button class="shortcut-btn" data-quick="¿Qué recordatorios tengo?">Ver recordatorios</button>
+            <button class="shortcut-btn" data-quick="Ayúdame a organizar mi día">Organizar mi día</button>
+          </div>
+          <p class="voice-hint" id="voiceHint">Prueba: «eventos de esta semana» o «eventos de este mes» · micrófono/atajo para hablar</p>
+
+          <div class="home-reply" id="homeReply" aria-live="polite" hidden>
+            <span class="home-reply-mark" aria-hidden="true">e</span>
+            <p id="homeReplyText"></p>
+            <button class="home-reply-toggle" id="homeReplyToggle" type="button" aria-expanded="false" title="Leer la respuesta completa" aria-label="Leer la respuesta completa">↕</button>
+          </div>
+
+          <div class="reminder-manager">
+            <div class="reminder-manager-heading">
+              <div>
+                <h2>Próximo aviso</h2>
+                <p id="dashboardReminderDetail">No hay avisos programados</p>
+              </div>
+              <span class="dashboard-reminder-time" id="dashboardReminderTime">—</span>
+            </div>
+            <details class="reminder-details">
+              <summary>Gestionar recordatorios <span class="reminder-count" id="reminderCount">0</span></summary>
+              <div class="reminder-list" id="reminderList"></div>
+              <form id="reminderForm" class="reminder-form">
+                <input id="reminderEditId" type="hidden" value="">
+                <input id="reminderText" type="text" maxlength="160" placeholder="¿Qué necesitas recordar?" required>
+                <div class="reminder-form-row">
+                  <input id="reminderDateTime" type="datetime-local" required>
+                  <select id="reminderRecurrence" aria-label="Repetición del recordatorio">
+                    <option value="">Una vez</option>
+                    <option value="diario">Cada día</option>
+                    <option value="semanal">Cada semana</option>
+                    <option value="laborables">Días laborables</option>
+                    <option value="dias">Días elegidos</option>
+                  </select>
+                  <button id="reminderSubmitBtn" type="submit">Añadir</button>
+                  <button id="reminderCancelEdit" type="button" hidden>Cancelar</button>
+                </div>
+                <div class="reminder-weekdays" id="reminderWeekdays" hidden>
+                  <label><input type="checkbox" value="1"> Lu</label>
+                  <label><input type="checkbox" value="2"> Ma</label>
+                  <label><input type="checkbox" value="3"> Mi</label>
+                  <label><input type="checkbox" value="4"> Ju</label>
+                  <label><input type="checkbox" value="5"> Vi</label>
+                  <label><input type="checkbox" value="6"> Sá</label>
+                  <label><input type="checkbox" value="0"> Do</label>
+                </div>
+              </form>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="chat" class="section" hidden aria-hidden="true">
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message eve">
+              <div class="message-avatar">e</div>
+              <div class="message-bubble">
+                <p>Hola! Soy Eve. Escribe algo y hablemos.</p>
+                <span class="message-time">ahora</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Escribe un mensaje..." />
+            <button id="sendButton">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAREAS -->
+      <section id="tareas" class="section">
+        <h1 class="section-title">Tareas</h1>
+        <div class="task-input-wrapper">
+          <input type="text" id="taskInput" placeholder="Nueva tarea..." />
+          <button id="taskAddBtn">Añadir</button>
+        </div>
+        <div id="taskList" class="task-list">
+          <!-- Las tareas se cargan dinámicamente -->
+        </div>
+      </section>
+
+      <!-- HÁBITOS -->
+      <section id="habitos" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">RUTINAS · HOY</p>
+            <h1 class="section-title">Cuida tu ritmo</h1>
+            <p class="section-subtitle">Un poco cada día también cuenta.</p>
+          </div>
+          <div class="habit-streak-pill"><span class="streak-spark">✦</span> Tu primer día empieza aquí</div>
+        </div>
+
+        <div class="habit-overview">
+          <div class="habit-progress-ring" style="--habit-progress: 0deg">
+            <div class="habit-progress-core"><strong>0</strong><span>de 0</span></div>
+          </div>
+          <div class="habit-overview-copy">
+            <span class="card-kicker">PROGRESO DE HOY</span>
+            <h2>Todavía no hay hábitos</h2>
+            <p>Cuando sumes una rutina, aquí vas a ver tu avance y Eve te acompaña en cada pequeño logro.</p>
+          </div>
+          <div class="habit-eve-scene" aria-hidden="true">
+            <img src="assets/eve/eve-body.svg" alt="">
+            <span class="habit-eve-eye left"></span><span class="habit-eve-eye right"></span>
+            <span class="habit-orbit orbit-one"></span><span class="habit-orbit orbit-two"></span>
+          </div>
+        </div>
+
+        <div class="section-subheading">
+          <div><span class="card-kicker">INSPIRACIÓN</span><h2>Ideas para empezar</h2></div>
+          <span class="soft-label">elige tu propio ritmo</span>
+        </div>
+        <div class="habit-ideas-grid">
+          <article class="habit-idea water-idea">
+            <div class="habit-scene water-scene" aria-hidden="true"><span class="water-drop drop-a"></span><span class="water-drop drop-b"></span><div class="water-glass"><i></i></div></div>
+            <div class="habit-idea-copy"><span class="idea-tag">HIDRATACIÓN</span><h3>Un vaso de agua</h3><p>Pequeñas pausas para recargar.</p></div>
+            <span class="idea-duration">2 min</span>
+          </article>
+          <article class="habit-idea reading-idea">
+            <div class="habit-scene book-scene" aria-hidden="true"><span class="book-spark">✦</span><div class="open-book"><i></i><b></b></div></div>
+            <div class="habit-idea-copy"><span class="idea-tag">LECTURA</span><h3>Leer un rato</h3><p>Unas páginas sin apuro.</p></div>
+            <span class="idea-duration">10 min</span>
+          </article>
+          <article class="habit-idea breathe-idea">
+            <div class="habit-scene breathe-scene" aria-hidden="true"><span class="breathe-sun"></span><span class="breathe-wave wave-a"></span><span class="breathe-wave wave-b"></span></div>
+            <div class="habit-idea-copy"><span class="idea-tag">PAUSA</span><h3>Respirar profundo</h3><p>Volver al presente un momento.</p></div>
+            <span class="idea-duration">3 min</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ENFOQUE -->
+      <section id="enfoque" class="section">
+        <div class="section-heading focus-heading">
+          <div>
+            <p class="section-eyebrow">UN PASO A LA VEZ</p>
+            <h1 class="section-title">Enfoque</h1>
+            <p class="section-subtitle">Bloques tranquilos, descansos de verdad.</p>
+          </div>
+          <div class="focus-sessions-pill"><span class="session-dot"></span><span id="focusSessions">0</span> bloques hoy</div>
+        </div>
+
+        <div class="focus-layout" id="focusLayout">
+          <div class="focus-timer-card" id="focusTimerCard">
+            <div class="focus-card-top"><span class="card-kicker">POMODORO</span><span class="focus-live-dot" id="focusLiveDot"></span></div>
+            <div class="focus-ring" id="focusRing" style="--timer-progress: 0deg">
+              <div class="focus-ring-inner">
+                <span class="focus-mode-label" id="focusModeLabel">ENFOQUE</span>
+                <strong id="focusTimer">25:00</strong>
+                <span class="focus-timer-caption" id="focusTimerCaption">Un bloque para ti</span>
+              </div>
+            </div>
+            <div class="focus-controls">
+              <button class="focus-primary-btn" id="focusStartBtn">Empezar</button>
+              <button class="focus-reset-btn" id="focusResetBtn" title="Reiniciar bloque">↺</button>
+            </div>
+          </div>
+
+          <div class="focus-side-column">
+            <div class="focus-intention-card">
+              <div class="intention-icon">✦</div>
+              <span class="card-kicker">TU INTENCIÓN</span>
+              <h2>¿En qué te quieres enfocar?</h2>
+              <input id="focusIntention" type="text" maxlength="80" placeholder="Una cosa a la vez…">
+              <p>Silencia el ruido. Eve te acompaña.</p>
+              <div class="focus-presets" aria-label="Duración del bloque">
+                <button class="focus-preset active" data-focus-minutes="25">25 / 5</button>
+                <button class="focus-preset" data-focus-minutes="50">50 / 10</button>
+              </div>
+              <button class="focus-setup-start" id="focusSetupStartBtn">Empezar enfoque</button>
+            </div>
+            <div class="focus-rhythm-card">
+              <div class="rhythm-copy"><span class="card-kicker">TU RITMO</span><strong id="focusRhythm">25 <small>min</small> <i>·</i> 5 <small>min</small></strong><p>Enfoque y descanso, en equilibrio.</p></div>
+              <div class="rhythm-orbit" aria-hidden="true"><span></span><i></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORREO -->
+      <section id="correo" class="section">
+        <h1 class="section-title">Correo</h1>
+        <div class="feature-empty-card correo-empty">
+          <div class="feature-empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="m7 13 17 13 17-13"/></svg></div>
+          <span class="section-eyebrow">TU BANDEJA</span>
+          <h2>Correo, sin distracciones</h2>
+          <p>Cuando conectemos una cuenta, Eve podrá mostrarte avisos y preparar borradores para que los revises.</p>
+          <span class="feature-status">Próximamente</span>
+        </div>
+      </section>
+
+      <!-- MI PC -->
+      <section id="micpc" class="section">
+        <h1 class="section-title">Mi PC</h1>
+        <div class="pc-overview">
+          <div class="pc-overview-heading"><span class="section-eyebrow">TU ESPACIO</span><h2>Un escritorio más tranquilo</h2><p>Acciones locales, claras y siempre bajo tu control.</p></div>
+          <div class="pc-capabilities">
+            <article><span class="pc-capability-icon"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v6h5M8 14h8M8 17h6"/></svg></span><h3>Archivos</h3><p>Buscar y ordenar con vista previa.</p></article>
+            <article><span class="pc-capability-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="13" y="14" width="8" height="7" rx="2"/></svg></span><h3>Aplicaciones</h3><p>Abrir tus herramientas habituales.</p></article>
+            <article><span class="pc-capability-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Sistema</h3><p>Accesos rápidos y estado del equipo.</p></article>
+          </div>
+          <p class="feature-status">Estas acciones llegarán en una próxima etapa</p>
+        </div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section id="ajustes" class="section">
+        <h1 class="section-title">Ajustes</h1>
+        <div class="settings-overview">
+          <div class="settings-intro"><span class="section-eyebrow">PREFERENCIAS</span><h2>Un espacio a tu manera</h2><p>La apariencia de Eve, en calma y sin distracciones.</p></div>
+          <article class="settings-card"><div><span class="settings-card-label">APARIENCIA</span><h3>Grafito &amp; lima</h3><p>Negro profundo, blanco limpio y verde vivo.</p></div><span class="palette-preview"><i></i><i></i><i></i><i></i></span></article>
+          <article class="settings-card"><div><span class="settings-card-label">VENTANA</span><h3>Isla superior</h3><p>Eve permanece discreta en el borde de tu pantalla.</p></div><span class="settings-value">Activa</span></article>
+          <article class="settings-card"><div><span class="settings-card-label">PRIVACIDAD</span><h3>Procesamiento local</h3><p>Tus conversaciones se quedan en este equipo.</p></div><span class="privacy-indicator"><i></i> Local</span></article>
+        </div>
+      </section>
+    </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

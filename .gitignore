@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Electron
+dist/
+out/
+
+# Debug
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Environment
+.env
+.env.local
+
+# Junie sessions and plans
+.junie/
+
+# Reference images
+referencias/
+
+# Diagnostic scripts
+chk.js
+diag-calendar.js
+diag-calendar-2.js
+
+# Internal audit documents
+AUDITORIA_EVE.md
+SEGUNDA_AUDITORIA_EVE.md
+TERCERA_AUDITORIA_EVE.md
+CUARTA_AUDITORIA_EVE.md
+QUINTA_AUDITORIA_EVE.md
+SEXTA_AUDITORIA_EVE.md
+SEPTIMA_AUDITORIA_EVE.md
+DIAGNOSTICO_GOOGLE_CALENDAR.md
+DIAGNOSTICO_CALENDAR_TRES_PROBLEMAS.md

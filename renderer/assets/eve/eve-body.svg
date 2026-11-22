@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="body" x1="60" y1="16" x2="61" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EEE8"/>
+      <stop offset=".72" stop-color="#DCE5E0"/>
+      <stop offset="1" stop-color="#C9D7D3"/>
+    </linearGradient>
+  </defs>
+  <!-- Silueta mate: una gota suave y compacta, sin aro ni resplandor. -->
+  <path d="M35 20C25 21 20 29 17 42L10 72C7 85 15 94 29 95L75 98C91 99 104 91 108 79L98 43C94 28 85 21 73 20C61 18 47 19 35 20Z" fill="url(#body)" stroke="#B9C9C4" stroke-width="2"/>
+  <path d="M28 31C33 27 40 25 47 25" stroke="#F8FAF5" stroke-opacity=".78" stroke-width="3" stroke-linecap="round"/>
+</svg>

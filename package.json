@@ -1,0 +1,27 @@
+{
+  "name": "eve",
+  "version": "0.1.0",
+  "description": "Eve - Asistente mascota de escritorio",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "desktop",
+    "assistant",
+    "pet"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0"
+  },
+  "allowScripts": {
+    "electron@28.3.3": true,
+    "better-sqlite3@11.10.0": true
+  }
+}
