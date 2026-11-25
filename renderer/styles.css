@@ -1,22 +1,7 @@
 /* ============================================
    EVE — Notch + Panel Styles
-   Paleta: azul eléctrico + negros apagados
+   Paleta: negro, blanco y verde reservado a Eve Eyes
    ============================================ */
-
-/* Colores base:
-   Fondo principal: #0a0a0f (negro casi puro)
-   Fondo secundario: #12121a (negro azulado)
-   Fondo terciario: #1a1a28 (gris muy oscuro)
-   Borde sutil: #2a2a3a
-   Azul eléctrico: #00b4d8
-   Azul claro: #48cae4
-   Azul oscuro: #0077b6
-   Texto principal: #c8c8d4
-   Texto secundario: #7a7a8e
-   Texto tenue: #4a4a5e
-   Alerta: #ff6b6b
-   Éxito: #51cf66
-*/
 
 * {
   margin: 0;
@@ -74,8 +59,8 @@ body.panel-open .notch-wrapper {
 .notch:hover {
   background: rgba(18, 18, 26, 0.97);
   padding: 6px 16px 6px 16px;
-  border-color: #0077b6;
-  box-shadow: 0 4px 20px rgba(0, 180, 216, 0.15);
+  border-color: rgba(136, 250, 128, 0.4);
+  box-shadow: 0 4px 20px rgba(136, 250, 128, 0.12);
 }
 
 /* Hover expand panel - hidden by default, shows on hover */
@@ -103,7 +88,7 @@ body.panel-open .notch-wrapper {
   padding: 8px 12px;
   background: rgba(10, 10, 15, 0.95);
   border: 1px solid #2a2a3a;
-  border-top: 1px solid #0077b6;
+  border-top: 1px solid rgba(136, 250, 128, 0.4);
   border-radius: 0 0 10px 10px;
   height: auto;
 }
@@ -122,9 +107,9 @@ body.panel-open .notch-wrapper {
 }
 
 .hover-quick-btn:hover {
-  background: rgba(0, 180, 216, 0.2);
-  border-color: #00b4d8;
-  color: #48cae4;
+  background: rgba(136, 250, 128, 0.15);
+  border-color: var(--eve-green);
+  color: var(--eve-green);
 }
 
 .hover-divider {
@@ -144,9 +129,6 @@ body.panel-open .notch-wrapper {
   animation: alertDotPulse 0.8s ease-in-out infinite;
 }
 
-.notch.alert .mascot-face {
-  background: #ff6b6b;
-}
 
 @keyframes alertPulse {
   0%, 100% {
@@ -183,238 +165,34 @@ body.panel-open .notch-wrapper {
   display: flex;
 }
 
-/* Mascota en el notch */
+/* Eve Eyes en el notch — solo los ojos sobre fondo negro */
 .notch-mascot {
-  width: 34px;
-  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.mascot-face {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  background: #0077b6;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  transition: background 0.3s ease;
-}
-
-.mascot-face.happy {
-  background: #00b4d8;
-}
-
-.mascot-face.thinking {
-  background: #48cae4;
-  animation: thinkingPulse 1s ease-in-out infinite;
-}
-
-.mascot-face.sleeping {
-  background: #3a3a5a;
-}
-
-@keyframes thinkingPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.mascot-eyes {
-  display: flex;
-  gap: 6px;
-}
-
-.eye {
-  width: 7px;
-  height: 7px;
-  background: white;
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pupil {
-  width: 3px;
-  height: 3px;
-  background: #0a0a0f;
-  border-radius: 50%;
-  transition: transform 0.1s ease;
-}
-
-.mascot-mouth {
-  width: 10px;
-  height: 5px;
-  border-bottom: 2px solid white;
-  border-radius: 0 0 50% 50%;
-}
-
-/* Eve: criatura luminosa con una silueta y gestos propios. */
-.notch-mascot {
-  position: relative;
-  isolation: isolate;
-}
-
-.notch-mascot::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  z-index: -1;
-  border-radius: 50%;
-  background: rgba(0, 180, 216, 0.2);
-  filter: blur(8px);
-  opacity: 0.65;
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.notch:hover .notch-mascot::before,
-.notch.alert .notch-mascot::before {
+  width: auto;
+  height: auto;
   opacity: 1;
-  transform: scale(1.3);
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
 }
 
-.mascot-face {
-  width: 31px;
-  height: 31px;
-  overflow: visible;
-  border: 1px solid rgba(162, 240, 255, 0.45);
-  border-radius: 47% 47% 44% 44%;
-  background: radial-gradient(circle at 35% 27%, #48cae4 0, #12a9d0 40%, #00618e 100%);
-  box-shadow: inset 0 -3px 5px rgba(0, 36, 67, 0.35), 0 2px 8px rgba(0, 180, 216, 0.25);
-  gap: 3px;
-  transition: background 0.3s, box-shadow 0.3s, border-radius 0.3s;
+.notch.expanded .notch-mascot {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px) scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
 }
 
-.mascot-face::before {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 10px;
-  width: 9px;
-  height: 6px;
-  border-radius: 8px 8px 3px 3px;
-  background: #7ce8f5;
-  box-shadow: 0 0 7px rgba(72, 202, 228, 0.8);
-  transform: rotate(-18deg);
+.notch-mascot .eve-notch-pill {
+  width: 64px;
+  padding: 12% 10%;
 }
 
-.mascot-face::after {
-  content: '';
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 5px white;
-}
-
-.mascot-face.happy {
-  background: radial-gradient(circle at 35% 25%, #8cf0ee 0, #19c3d8 43%, #0077a7 100%);
-  box-shadow: inset 0 -3px 5px rgba(0, 36, 67, 0.3), 0 0 12px rgba(0, 220, 220, 0.42);
-}
-
-.mascot-face.thinking {
-  background: radial-gradient(circle at 35% 25%, #b4f4ff 0, #48cae4 42%, #087aa8 100%);
-  animation: thinkingPulse 1.25s ease-in-out infinite;
-}
-
-.mascot-face.thinking .mascot-mouth {
-  width: 5px;
-  height: 5px;
-  border: 1.5px solid white;
-  border-radius: 50%;
-}
-
-.mascot-face.listening {
-  border-color: #baf8ff;
-  box-shadow: 0 0 0 3px rgba(72, 202, 228, 0.16), 0 0 15px rgba(72, 202, 228, 0.6);
-  animation: listeningPulse 1.8s ease-out infinite;
-}
-
-.mascot-face.speaking .mascot-mouth {
-  width: 7px;
-  height: 6px;
-  border: 1px solid white;
-  border-radius: 2px 2px 7px 7px;
-  background: rgba(0, 54, 84, 0.65);
-  animation: speaking 0.32s ease-in-out infinite alternate;
-}
-
-.mascot-face.worried {
-  background: radial-gradient(circle at 35% 25%, #ffc1aa 0, #ff8a78 45%, #bd4f69 100%);
-}
-
-.mascot-face.worried .mascot-mouth {
-  width: 7px;
-  height: 4px;
-  border-top: 2px solid white;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
-}
-
-.mascot-face.sleeping {
-  background: radial-gradient(circle at 35% 25%, #7886b5 0, #424a75 55%, #282d4b 100%);
-}
-
-.mascot-face.sleeping .eye {
-  height: 3px;
-  background: transparent;
-  border-bottom: 1.5px solid white;
-  border-radius: 0;
-  animation: none;
-}
-
-.mascot-face.sleeping .pupil {
-  display: none;
-}
-
-.mascot-face.sleeping .mascot-mouth {
-  width: 5px;
-  height: 2px;
-  border: 0;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.75);
-}
-
-.eye {
-  animation: softBlink 6s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.eye:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-@keyframes softBlink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.12); }
-}
-
-@keyframes listeningPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-@keyframes speaking {
-  from { transform: scaleY(0.65); }
-  to { transform: scaleY(1.2); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mascot-face,
-  .mascot-face *,
-  .notch-mascot::before {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.notch-mascot .eve-eyes svg {
+  height: 28px;
 }
 
 /* Ajuste de ancho y nueva silueta mate de Eve. */
@@ -492,72 +270,20 @@ body.panel-open .notch-wrapper {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
 }
 
-.notch-mascot::before {
-  content: none;
-}
-
-.mascot-face {
-  animation: none;
-}
-
-.mascot-body {
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
-  animation: eveSettle 0.65s cubic-bezier(0.2, 0.85, 0.3, 1.2) both, eveRest 4s 0.7s ease-in-out infinite;
-}
-
-.mascot-eyes .eye {
-  background: #303a3a;
-  border-radius: 40%;
-  box-shadow: none;
-}
-
-.mascot-face.listening,
-.mascot-face.happy,
-.mascot-face.thinking,
-.mascot-face.worried,
-.mascot-face.sleeping {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-.mascot-face.listening {
-  animation: listeningPulse 1.8s ease-in-out infinite;
-}
-
-.mascot-face.listening .mascot-eyes .eye,
-.mascot-face.alert .mascot-eyes .eye {
-  box-shadow: none;
-}
-
-.mascot-face.listening .mascot-body,
-.mascot-face.worried .mascot-body,
-.mascot-face.sleeping .mascot-body,
-.notch.alert .mascot-body {
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
-}
-
-.mascot-face.sleeping .mascot-eyes .eye {
-  border-bottom-color: #303a3a;
-}
-
-.mascot-face.speaking .mascot-mouth {
-  border-color: #566462;
-  background: #b8c7c2;
-}
-
 .habit-eve-scene img {
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
 }
 
-.habit-eve-eye {
-  background: #303a3a;
-  box-shadow: none;
-}
-
-@keyframes eveRest {
-  0%, 100% { transform: translateX(-50%) scaleX(1.02) scaleY(.84) translateY(0); }
-  50% { transform: translateX(-50%) scaleX(1.02) scaleY(.84) translateY(-2px); }
+/* Eve Eyes en el panel — superpuestos sobre la pantalla del cuerpo SVG */
+.eve-panel-eyes {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
 }
 
 @media (max-width: 640px) {
@@ -574,87 +300,7 @@ body.panel-open .notch-wrapper {
   height: 0;
 }
 
-/* Banco de expresiones: cambios mínimos en ojos, brillo y postura. */
-.mascot-face:not(.listening):not(.happy):not(.thinking):not(.speaking):not(.worried):not(.sleeping):not(.celebrating):not(.curious):not(.affectionate) .mascot-body {
-  animation: eveIdleGlow 4.4s ease-in-out infinite;
-}
-
-.mascot-face.listening .mascot-eyes .eye {
-  box-shadow: 0 0 8px rgba(85, 222, 219, 1), 0 0 15px rgba(47, 207, 220, .65);
-}
-
-.mascot-face.celebrating .mascot-body {
-  animation: eveCelebrate 0.48s cubic-bezier(.2,.8,.3,1.2) 3;
-}
-
-.mascot-face.celebrating .mascot-eyes .eye {
-  height: 5px;
-  margin-top: 3px;
-  border-radius: 0 0 6px 6px;
-}
-
-.mascot-face.celebrating::before,
-.mascot-face.celebrating::after {
-  position: absolute;
-  z-index: 4;
-  display: block;
-  color: #b8a6ff;
-  font-size: 11px;
-  line-height: 1;
-  animation: sparkle 0.9s ease-in-out infinite;
-}
-
-.mascot-face.celebrating::before { content: '✦'; top: 2px; left: 1px; }
-.mascot-face.celebrating::after { content: '✧'; top: 5px; right: 0; animation-delay: .25s; }
-
-.mascot-face.curious .mascot-body {
-  transform: translateX(-50%) rotate(-5deg) scaleX(.98) scaleY(.94);
-}
-
-.mascot-face.curious .mascot-eyes .eye:first-child { transform: scale(1.18); }
-.mascot-face.curious .mascot-eyes .eye:last-child { transform: scale(.82); }
-
-.mascot-face.affectionate::before,
-.mascot-face.affectionate::after {
-  position: absolute;
-  z-index: 4;
-  display: block;
-  color: #e89acb;
-  font-size: 9px;
-  line-height: 1;
-  animation: tinyHeart 1.5s ease-in-out infinite;
-}
-
-.mascot-face.affectionate::before { content: '♥'; top: 4px; left: 1px; }
-.mascot-face.affectionate::after { content: '♥'; top: 0; right: 1px; font-size: 7px; animation-delay: .4s; }
-
-.mascot-face.sleeping .mascot-body {
-  transform: translateX(-50%) scaleX(1.06) scaleY(.77);
-  filter: drop-shadow(0 1px 5px rgba(132, 145, 193, .26));
-}
-
-.mascot-face.alert .mascot-eyes .eye {
-  transform: scaleY(1.22);
-  box-shadow: 0 0 8px #c4ffff, 0 0 15px rgba(85, 222, 219, .95);
-}
-
-.mascot-face.speaking .mascot-eyes .eye { animation-duration: 2.8s; }
-
-@keyframes eveIdleGlow {
-  0%,100% { filter: drop-shadow(0 0 7px rgba(53, 169, 193, .25)); }
-  50% { filter: drop-shadow(0 0 11px rgba(85, 222, 219, .43)); }
-}
-
-@keyframes eveCelebrate {
-  0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.84) translateY(0); }
-  45% { transform: translateX(-50%) scaleX(.92) scaleY(1.04) translateY(-5px); }
-  70% { transform: translateX(-50%) scaleX(1.08) scaleY(.76) translateY(1px); }
-}
-
-@keyframes tinyHeart {
-  0%,100% { opacity: .45; transform: translateY(2px) scale(.85); }
-  50% { opacity: 1; transform: translateY(-3px) scale(1.12); }
-}
+/* Eve Eyes maneja las expresiones y animaciones internamente. */
 
 /* Estado del notch */
 .notch-status {
@@ -668,7 +314,7 @@ body.panel-open .notch-wrapper {
 .status-dot {
   width: 7px;
   height: 7px;
-  background: #51cf66;
+  background: var(--eve-green);
   border-radius: 50%;
   animation: pulse 2.5s infinite;
 }
@@ -727,14 +373,15 @@ body.panel-open .notch-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 12px 10px;
+  padding: 10px 10px 8px;
   border-bottom: 1px solid #2a2a3a;
+  gap: 6px;
 }
 
 .logo {
   font-size: 17px;
   font-weight: bold;
-  color: #00b4d8;
+  color: var(--eve-green);
 }
 
 .close-btn {
@@ -771,13 +418,13 @@ body.panel-open .notch-wrapper {
 }
 
 .nav-item:hover {
-  background: rgba(0, 119, 182, 0.1);
+  background: rgba(136, 250, 128, 0.08);
 }
 
 .nav-item.active {
-  background: rgba(0, 119, 182, 0.15);
-  border-left: 2px solid #00b4d8;
-  color: #48cae4;
+  background: rgba(136, 250, 128, 0.12);
+  border-left: 2px solid var(--eve-green);
+  color: var(--eve-green);
 }
 
 .nav-icon {
@@ -792,7 +439,7 @@ body.panel-open .notch-wrapper {
 }
 
 .nav-item.active .nav-text {
-  color: #48cae4;
+  color: var(--eve-green);
 }
 
 .nav-item:hover .nav-text {
@@ -822,12 +469,41 @@ body.panel-open .notch-wrapper {
 .section-title {
   font-size: 18px;
   margin-bottom: 14px;
-  color: #00b4d8;
+  color: var(--eve-green);
 }
 
 /* ============================================
    DASHBOARD — Sección Inicio
    ============================================ */
+
+/* Mascota Eve en sidebar: cuerpo SVG + ojos Eve Eyes */
+.sidebar-mascot {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.sidebar-mascot-body {
+  position: absolute;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+}
+
+.sidebar-mascot-eyes {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
 
 .dashboard-title {
   font-size: 20px;
@@ -861,7 +537,7 @@ body.panel-open .notch-wrapper {
 }
 
 .card:hover {
-  border-color: #0077b6;
+  border-color: rgba(136, 250, 128, 0.3);
 }
 
 .card-icon {
@@ -871,7 +547,7 @@ body.panel-open .notch-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 119, 182, 0.1);
+  background: rgba(136, 250, 128, 0.1);
   border-radius: 8px;
 }
 
@@ -920,7 +596,7 @@ body.panel-open .notch-wrapper {
 }
 
 .quick-input input:focus {
-  border-color: #0077b6;
+  border-color: var(--eve-green);
 }
 
 .quick-input input::placeholder {
@@ -929,8 +605,8 @@ body.panel-open .notch-wrapper {
 
 .quick-input button {
   padding: 9px 14px;
-  background: #0077b6;
-  color: white;
+  background: var(--eve-green);
+  color: #0a0a0f;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -940,7 +616,7 @@ body.panel-open .notch-wrapper {
 }
 
 .quick-input button:hover {
-  background: #00b4d8;
+  background: #a0ffb0;
 }
 
 .quick-shortcuts {
@@ -961,9 +637,9 @@ body.panel-open .notch-wrapper {
 }
 
 .shortcut-btn:hover {
-  border-color: #0077b6;
-  color: #48cae4;
-  background: rgba(0, 119, 182, 0.1);
+  border-color: rgba(136, 250, 128, 0.4);
+  color: var(--eve-green);
+  background: rgba(136, 250, 128, 0.08);
 }
 
 /* ============================================
@@ -1007,7 +683,7 @@ body.panel-open .notch-wrapper {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #0077b6;
+  background: var(--eve-green);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1025,9 +701,9 @@ body.panel-open .notch-wrapper {
 }
 
 .message.user .message-bubble {
-  background: #0077b6;
-  border-color: #0077b6;
-  color: white;
+  background: var(--eve-green);
+  border-color: var(--eve-green);
+  color: #0a0a0f;
 }
 
 .message-time {
@@ -1055,7 +731,7 @@ body.panel-open .notch-wrapper {
 }
 
 .chat-input input:focus {
-  border-color: #0077b6;
+  border-color: var(--eve-green);
 }
 
 .chat-input input::placeholder {
@@ -1064,8 +740,8 @@ body.panel-open .notch-wrapper {
 
 .chat-input button {
   padding: 9px 16px;
-  background: #0077b6;
-  color: white;
+  background: var(--eve-green);
+  color: #0a0a0f;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -1075,7 +751,7 @@ body.panel-open .notch-wrapper {
 }
 
 .chat-input button:hover {
-  background: #00b4d8;
+  background: #a0ffb0;
 }
 
 /* ============================================
@@ -1147,7 +823,7 @@ body.panel-open .notch-wrapper {
 }
 
 .task-input-wrapper input:focus {
-  border-color: #0077b6;
+  border-color: var(--eve-green);
 }
 
 .task-input-wrapper input::placeholder {
@@ -1156,8 +832,8 @@ body.panel-open .notch-wrapper {
 
 .task-input-wrapper button {
   padding: 8px 14px;
-  background: #0077b6;
-  color: white;
+  background: var(--eve-green);
+  color: #0a0a0f;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -1167,7 +843,7 @@ body.panel-open .notch-wrapper {
 }
 
 .task-input-wrapper button:hover {
-  background: #00b4d8;
+  background: #a0ffb0;
 }
 
 .task-list {
@@ -1188,7 +864,7 @@ body.panel-open .notch-wrapper {
 }
 
 .task-item:hover {
-  border-color: #0077b6;
+  border-color: rgba(136, 250, 128, 0.3);
 }
 
 .task-item.completada {
@@ -1210,13 +886,13 @@ body.panel-open .notch-wrapper {
   justify-content: center;
   cursor: pointer;
   font-size: 12px;
-  color: #51cf66;
+  color: var(--eve-green);
   flex-shrink: 0;
   transition: all 0.2s;
 }
 
 .task-check:hover {
-  border-color: #51cf66;
+  border-color: var(--eve-green);
 }
 
 .task-content {
@@ -1258,8 +934,8 @@ body.panel-open .notch-wrapper {
 }
 
 .task-edit:hover {
-  color: #48cae4;
-  background: rgba(0, 180, 216, 0.1);
+  color: var(--eve-green);
+  background: rgba(136, 250, 128, 0.1);
 }
 
 .task-delete:hover {
@@ -1281,7 +957,7 @@ body.panel-open .notch-wrapper {
 
 .settings-group h3 {
   font-size: 14px;
-  color: #00b4d8;
+  color: var(--eve-green);
   margin-bottom: 10px;
 }
 
@@ -1317,194 +993,10 @@ body.panel-open .notch-wrapper {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0077b6;
+  background: rgba(136, 250, 128, 0.5);
 }
 
-/* Eve adopta una pose compacta de descanso en la isla del notch. */
-.notch-mascot {
-  width: 56px;
-  height: 48px;
-  flex: 0 0 56px;
-}
-
-.mascot-face {
-  position: relative;
-  display: block;
-  width: 56px;
-  height: 48px;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  animation: none;
-}
-
-.mascot-face::before,
-.mascot-face::after {
-  content: none;
-}
-
-.mascot-body {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 56px;
-  height: 58px;
-  object-fit: fill;
-  transform: translateX(-50%) scaleX(1.02) scaleY(0.84);
-  transform-origin: 50% 80%;
-  filter: drop-shadow(0 2px 5px rgba(0, 180, 216, 0.36));
-  transition: transform 0.42s cubic-bezier(0.2, 0.85, 0.3, 1.25), filter 0.3s;
-  animation: eveSettle 0.65s cubic-bezier(0.2, 0.85, 0.3, 1.2) both;
-}
-
-.mascot-eyes {
-  position: absolute;
-  z-index: 2;
-  top: 20px;
-  left: 50%;
-  gap: 8px;
-  transform: translateX(-50%);
-}
-
-.mascot-eyes .eye {
-  width: 10px;
-  height: 10px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #42e9e6;
-  box-shadow: 0 0 5px rgba(66, 233, 230, 0.95), 0 0 11px rgba(23, 211, 224, 0.65);
-  animation: softBlink 6s ease-in-out infinite;
-}
-
-.mascot-eyes .eye:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-.mascot-eyes .pupil {
-  display: none;
-}
-
-.mascot-mouth {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 2px;
-  display: none;
-  transform: translateX(-50%);
-}
-
-.notch:hover .mascot-body {
-  transform: translateX(-50%) scaleX(0.98) scaleY(0.94);
-}
-
-.notch.alert .mascot-face {
-  background: transparent;
-  box-shadow: none;
-}
-
-.notch.alert .mascot-body {
-  filter: drop-shadow(0 0 9px rgba(255, 107, 107, 0.85));
-}
-
-.notch.alert .mascot-eyes .eye {
-  box-shadow: 0 0 7px #baffff, 0 0 14px #42e9e6;
-  animation-duration: 1.8s;
-}
-
-.mascot-face.listening {
-  box-shadow: none;
-  animation: listeningPulse 1.8s ease-out infinite;
-}
-
-.mascot-face.listening .mascot-body {
-  filter: drop-shadow(0 0 9px rgba(91, 255, 239, 0.8));
-}
-
-.mascot-face.happy {
-  background: transparent;
-  box-shadow: none;
-}
-
-.mascot-face.happy .mascot-body,
-.mascot-face.speaking .mascot-body {
-  transform: translateX(-50%) scaleX(0.96) scaleY(0.98);
-}
-
-.mascot-face.happy .mascot-eyes .eye {
-  height: 4px;
-  margin-top: 3px;
-  border-radius: 0 0 5px 5px;
-}
-
-.mascot-face.thinking {
-  background: transparent;
-  box-shadow: none;
-}
-
-.mascot-face.thinking .mascot-body {
-  transform: translateX(-50%) scaleX(1) scaleY(0.88);
-}
-
-.mascot-face.thinking .mascot-eyes .eye:first-child {
-  transform: rotate(-12deg) scaleY(0.8);
-}
-
-.mascot-face.speaking .mascot-mouth,
-.mascot-face.worried .mascot-mouth {
-  display: block;
-}
-
-.mascot-face.speaking .mascot-mouth {
-  bottom: 7px;
-  width: 6px;
-  height: 4px;
-  border: 1px solid #baf8ff;
-  border-radius: 2px 2px 5px 5px;
-  background: #07506d;
-  animation: speaking 0.32s ease-in-out infinite alternate;
-}
-
-.mascot-face.worried {
-  background: transparent;
-  box-shadow: none;
-}
-
-.mascot-face.worried .mascot-body {
-  filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.75));
-}
-
-.mascot-face.sleeping {
-  background: transparent;
-  box-shadow: none;
-}
-
-.mascot-face.sleeping .mascot-body {
-  transform: translateX(-50%) scaleX(1.08) scaleY(0.72);
-  filter: drop-shadow(0 1px 3px rgba(110, 130, 190, 0.4));
-}
-
-.mascot-face.sleeping .mascot-eyes .eye {
-  height: 3px;
-  margin-top: 3px;
-  background: transparent;
-  border-bottom: 2px solid #42e9e6;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.mascot-face.alert .mascot-eyes .eye {
-  transform: scaleY(1.18);
-  box-shadow: 0 0 7px #baffff, 0 0 14px #42e9e6;
-}
-
-@keyframes eveSettle {
-  0% { transform: translateX(-50%) scaleX(0.92) scaleY(0.94); }
-  58% { transform: translateX(-50%) scaleX(1.06) scaleY(0.76); }
-  78% { transform: translateX(-50%) scaleX(0.99) scaleY(0.88); }
-  100% { transform: translateX(-50%) scaleX(1.02) scaleY(0.84); }
-}
+/* Eve Eyes maneja la mascota del notch; notch-mascot contiene solo eve-notch-pill. */
 
 .reminder-manager {
   margin-top: 18px;
@@ -1706,6 +1198,7 @@ body.panel-open .notch-wrapper {
   --eve-line: rgba(155, 178, 211, 0.13);
   --eve-text: #e7edf6;
   --eve-muted: #8591a7;
+  --eve-green: #88FA80;
   --eve-aqua: #55dedb;
   --eve-blue: #459ee9;
   --eve-violet: #a28af5;
@@ -1731,7 +1224,7 @@ body {
   border: 1px solid rgba(141, 174, 205, 0.2);
   border-top: 0;
   border-radius: 0 0 21px 21px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px rgba(85, 222, 219, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px rgba(136, 250, 128, 0.12);
   backdrop-filter: blur(18px);
 }
 
@@ -1739,8 +1232,8 @@ body {
   width: 222px;
   padding: 0 20px 3px;
   background: rgba(8, 11, 18, 0.99);
-  border-color: rgba(85, 222, 219, 0.42);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(48, 191, 205, 0.12);
+  border-color: rgba(136, 250, 128, 0.42);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(136, 250, 128, 0.12);
 }
 
 .notch.alert {
@@ -1751,37 +1244,8 @@ body {
   border-color: rgba(255, 116, 134, 0.8);
 }
 
-.notch-mascot {
-  width: 46px;
-  height: 40px;
-  flex: 0 0 46px;
-}
-
-.mascot-face {
-  width: 46px;
-  height: 40px;
-}
-
-.mascot-body {
-  top: -5px;
-  width: 47px;
-  height: 50px;
-  transform: translateX(-50%) scaleX(1.02) scaleY(0.84);
-}
-
-.mascot-eyes {
-  top: 17px;
-  gap: 6px;
-}
-
-.mascot-eyes .eye {
-  width: 9px;
-  height: 10px;
-  border-radius: 3px;
-}
-
-.notch:hover .mascot-body {
-  transform: translateX(-50%) scaleX(0.98) scaleY(0.96);
+.notch-mascot .eve-notch-pill {
+  width: 56px;
 }
 
 .notch-status {
@@ -1794,8 +1258,8 @@ body {
 .status-dot {
   width: 6px;
   height: 6px;
-  background: var(--eve-aqua);
-  box-shadow: 0 0 9px rgba(85, 222, 219, 0.8);
+  background: var(--eve-green);
+  box-shadow: 0 0 9px rgba(136, 250, 128, 0.8);
 }
 
 .notch-alert-badge {
@@ -1814,7 +1278,7 @@ body {
   border: 1px solid rgba(155, 178, 211, 0.15);
   border-top: 0;
   border-radius: 0 0 24px 24px;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 1px rgba(85, 222, 219, 0.08) inset;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 1px rgba(136, 250, 128, 0.08) inset;
   backdrop-filter: blur(22px);
 }
 
@@ -1830,12 +1294,13 @@ body {
 }
 
 .sidebar-header {
-  padding: 17px 16px 15px;
+  padding: 14px 12px 12px;
   border-bottom-color: var(--eve-line);
+  gap: 8px;
 }
 
 .logo {
-  color: var(--eve-aqua);
+  color: var(--eve-green);
   font-size: 18px;
   letter-spacing: 0.02em;
 }
@@ -1853,8 +1318,8 @@ body {
 
 .nav-item.active {
   border-left: 0;
-  background: linear-gradient(100deg, rgba(57, 175, 196, 0.2), rgba(61, 131, 186, 0.08));
-  box-shadow: inset 2px 0 var(--eve-aqua);
+  background: linear-gradient(100deg, rgba(136, 250, 128, 0.15), rgba(136, 250, 128, 0.05));
+  box-shadow: inset 2px 0 var(--eve-green);
   color: var(--eve-text);
 }
 
@@ -1943,15 +1408,15 @@ body {
 }
 
 .card:hover {
-  border-color: rgba(85, 222, 219, 0.34);
+  border-color: rgba(136, 250, 128, 0.34);
   transform: translateY(-2px);
 }
 
 .card-icon {
   width: 32px;
   height: 32px;
-  background: rgba(69, 158, 233, 0.11);
-  border: 1px solid rgba(85, 222, 219, 0.12);
+  background: rgba(136, 250, 128, 0.11);
+  border: 1px solid rgba(136, 250, 128, 0.12);
   border-radius: 10px;
   font-size: 17px;
 }
@@ -1992,14 +1457,14 @@ body {
 .quick-input input:focus,
 .task-input-wrapper input:focus,
 .chat-input input:focus {
-  border-color: rgba(85, 222, 219, 0.55);
-  box-shadow: 0 0 0 3px rgba(85, 222, 219, 0.08);
+  border-color: rgba(136, 250, 128, 0.55);
+  box-shadow: 0 0 0 3px rgba(136, 250, 128, 0.08);
 }
 
 .quick-input button,
 .chat-input button,
 .task-input-wrapper button {
-  background: linear-gradient(135deg, #4bcbd4, #418fdd);
+  background: linear-gradient(135deg, #88FA80, #5edc56);
   color: #07121c;
   border-radius: 10px;
 }
@@ -2056,7 +1521,7 @@ body {
 }
 
 .task-item:hover {
-  border-color: rgba(85, 222, 219, 0.36);
+  border-color: rgba(136, 250, 128, 0.36);
 }
 
 /* Hábitos: progreso sereno e ilustraciones pequeñas hechas en CSS. */
@@ -2098,8 +1563,8 @@ body {
   height: 84px;
   flex: 0 0 84px;
   border-radius: 50%;
-  background: conic-gradient(from -90deg, var(--eve-aqua) var(--habit-progress), rgba(115, 137, 166, 0.15) 0);
-  box-shadow: 0 0 22px rgba(85, 222, 219, 0.1);
+  background: conic-gradient(from -90deg, var(--eve-green) var(--habit-progress), rgba(115, 137, 166, 0.15) 0);
+  box-shadow: 0 0 22px rgba(136, 250, 128, 0.1);
 }
 
 .habit-progress-core {
@@ -2139,9 +1604,9 @@ body {
 .habit-eve-scene {
   position: absolute;
   right: 22px;
-  bottom: 10px;
+  bottom: 8px;
   width: 96px;
-  height: 118px;
+  height: 112px;
   animation: habitEveFloat 3.8s ease-in-out infinite;
 }
 
@@ -2150,21 +1615,12 @@ body {
   inset: 0;
   width: 96px;
   height: 112px;
-  filter: drop-shadow(0 0 14px rgba(71, 189, 216, 0.3));
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(136, 250, 128, 0.2));
 }
 
-.habit-eve-eye {
-  position: absolute;
-  top: 51px;
-  width: 8px;
-  height: 9px;
-  border-radius: 3px;
-  background: #58e5e3;
-  box-shadow: 0 0 7px rgba(85, 222, 219, 0.85);
-}
-
-.habit-eve-eye.left { left: 38px; }
-.habit-eve-eye.right { left: 53px; }
+/* Los ojos en la escena de hábitos los proporciona Eve Eyes (eve-panel-eyes). */
 
 .habit-orbit {
   position: absolute;
@@ -2174,7 +1630,7 @@ body {
 }
 
 .orbit-one { width: 122px; height: 34px; left: -13px; bottom: 0; }
-.orbit-two { width: 105px; height: 24px; left: -5px; bottom: 6px; border-color: rgba(85, 222, 219, 0.13); }
+.orbit-two { width: 105px; height: 24px; left: -5px; bottom: 6px; border-color: rgba(136, 250, 128, 0.13); }
 
 .section-subheading {
   display: flex;
@@ -2208,7 +1664,7 @@ body {
   transition: transform 0.25s, border-color 0.25s;
 }
 
-.habit-idea:hover { transform: translateY(-3px); border-color: rgba(85, 222, 219, 0.35); }
+.habit-idea:hover { transform: translateY(-3px); border-color: rgba(136, 250, 128, 0.35); }
 .habit-scene { position: relative; display: grid; place-items: center; height: 102px; margin-bottom: 11px; border-radius: 10px; overflow: hidden; }
 .water-scene { background: radial-gradient(circle at 50% 60%, rgba(61, 166, 233, 0.18), transparent 60%), #111a28; }
 .reading-idea .habit-scene { background: radial-gradient(circle at 52% 54%, rgba(162, 138, 245, 0.19), transparent 60%), #171528; }
@@ -2269,7 +1725,7 @@ body {
 
 .focus-card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .focus-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #616b7c; }
-.focus-running .focus-live-dot { background: var(--eve-aqua); box-shadow: 0 0 10px rgba(85, 222, 219, 0.9); animation: pulse 1.3s ease-in-out infinite; }
+.focus-running .focus-live-dot { background: var(--eve-accent-green); box-shadow: 0 0 10px rgba(136, 250, 128, 0.9); animation: pulse 1.3s ease-in-out infinite; }
 
 .focus-ring {
   display: grid;
@@ -2279,8 +1735,8 @@ body {
   margin: 14px auto 12px;
   padding: 9px;
   border-radius: 50%;
-  background: conic-gradient(from -90deg, var(--eve-aqua) var(--timer-progress), rgba(116, 133, 161, 0.14) 0);
-  box-shadow: 0 0 34px rgba(85, 222, 219, 0.08);
+  background: conic-gradient(from -90deg, var(--eve-green) var(--timer-progress), rgba(116, 133, 161, 0.14) 0);
+  box-shadow: 0 0 34px rgba(136, 250, 128, 0.08);
   transition: background 0.4s;
 }
 
@@ -2292,18 +1748,18 @@ body {
 .focus-ring-inner strong { color: #f0f4fb; font-size: 48px; font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
 .focus-timer-caption { margin-top: 8px; color: #7f8ba0; font-size: 10px; }
 .focus-controls { display: flex; align-items: center; gap: 9px; }
-.focus-primary-btn { min-width: 142px; padding: 11px 20px; color: #071419; background: linear-gradient(135deg, #62e2dc, #4fa9e7); border: 0; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(49, 177, 199, 0.18); transition: transform .2s, filter .2s; }
+.focus-primary-btn { min-width: 142px; padding: 11px 20px; color: #071419; background: linear-gradient(135deg, #88FA80, #5edc56); border: 0; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(136, 250, 128, 0.18); transition: transform .2s, filter .2s; }
 .focus-primary-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 .focus-reset-btn { width: 38px; height: 38px; color: #9aa8bb; background: #1a2030; border: 1px solid var(--eve-line); border-radius: 11px; font-size: 20px; cursor: pointer; }
 .focus-presets { display: flex; gap: 6px; margin-top: 12px; }
 .focus-preset { padding: 6px 10px; color: #8490a4; background: transparent; border: 1px solid transparent; border-radius: 9px; font-size: 9px; cursor: pointer; }
-.focus-preset.active { color: #c7f6f3; background: rgba(85, 222, 219, 0.09); border-color: rgba(85, 222, 219, 0.18); }
+.focus-preset.active { color: #c7f6f3; background: rgba(136, 250, 128, 0.09); border-color: rgba(136, 250, 128, 0.18); }
 .focus-side-column { display: flex; flex-direction: column; gap: 12px; }
 .focus-intention-card { position: relative; min-height: 263px; padding: 21px; overflow: hidden; background: radial-gradient(circle at 90% 7%, rgba(84, 133, 203, .17), transparent 36%), linear-gradient(155deg, #171d2b, #111521); }
-.intention-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 20px; color: #83dfe0; background: rgba(85, 222, 219, .1); border: 1px solid rgba(85, 222, 219, .18); border-radius: 11px; }
+.intention-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 20px; color: var(--eve-green); background: rgba(136, 250, 128, .1); border: 1px solid rgba(136, 250, 128, .18); border-radius: 11px; }
 .focus-intention-card h2 { max-width: 190px; margin: 8px 0 15px; color: #e2e9f4; font-size: 17px; line-height: 1.35; }
 .focus-intention-card input { width: 100%; padding: 10px 11px; color: var(--eve-text); background: rgba(7, 10, 17, .7); border: 1px solid var(--eve-line); border-radius: 9px; outline: none; font: inherit; font-size: 11px; }
-.focus-intention-card input:focus { border-color: rgba(85, 222, 219, .5); }
+.focus-intention-card input:focus { border-color: rgba(136, 250, 128, .5); }
 .focus-intention-card p { margin-top: 11px; color: #77849a; font-size: 10px; }
 .focus-rhythm-card { display: flex; align-items: center; justify-content: space-between; min-height: 165px; padding: 19px; background: radial-gradient(circle at 90% 50%, rgba(162, 138, 245, .14), transparent 33%), #131725; }
 .rhythm-copy strong { display: block; margin-top: 11px; color: #e4eafa; font-size: 22px; font-weight: 600; }
@@ -2311,12 +1767,12 @@ body {
 .rhythm-copy strong i { color: #6c7790; font-size: 15px; font-style: normal; }
 .rhythm-copy p { max-width: 165px; margin-top: 5px; color: #7f8ba0; font-size: 10px; line-height: 1.5; }
 .rhythm-orbit { position: relative; width: 60px; height: 60px; border: 1px solid rgba(162, 138, 245, .28); border-radius: 50%; animation: orbitSpin 16s linear infinite; }
-.rhythm-orbit::before { content: ''; position: absolute; inset: 8px; border: 1px dashed rgba(85, 222, 219, .25); border-radius: 50%; }
+.rhythm-orbit::before { content: ''; position: absolute; inset: 8px; border: 1px dashed rgba(136, 250, 128, .25); border-radius: 50%; }
 .rhythm-orbit span,.rhythm-orbit i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--eve-violet); box-shadow: 0 0 10px rgba(162, 138, 245, .7); }
 .rhythm-orbit span { top: 2px; left: 27px; }
-.rhythm-orbit i { right: 3px; bottom: 11px; background: var(--eve-aqua); box-shadow: 0 0 10px rgba(85, 222, 219, .7); }
+.rhythm-orbit i { right: 3px; bottom: 11px; background: var(--eve-green); box-shadow: 0 0 10px rgba(136, 250, 128, .7); }
 
-@keyframes timerAura { 0%,100% { filter: drop-shadow(0 0 0 rgba(85, 222, 219, 0)); } 50% { filter: drop-shadow(0 0 12px rgba(85, 222, 219, .18)); } }
+@keyframes timerAura { 0%,100% { filter: drop-shadow(0 0 0 rgba(136, 250, 128, 0)); } 50% { filter: drop-shadow(0 0 12px rgba(136, 250, 128, .18)); } }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
 
 @media (max-width: 700px) {
@@ -2370,41 +1826,6 @@ body {
 
 .notch { border-color: rgba(150, 163, 171, 0.2); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
 .notch:hover { border-color: rgba(177, 192, 187, 0.34); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32); }
-.notch-mascot::before { content: none; }
-.mascot-face { animation: none; }
-.mascot-body {
-  top: -5px;
-  width: 58px;
-  height: 50px;
-  transform: translateX(-50%) scaleX(1) scaleY(.92);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
-  animation: eveRest 4s ease-in-out infinite;
-}
-.mascot-eyes { top: 17px; gap: 6px; }
-.mascot-eyes .eye { width: 8px; height: 8px; background: #303a3a; border-radius: 40%; box-shadow: none; }
-.mascot-face.listening,
-.mascot-face.happy,
-.mascot-face.thinking,
-.mascot-face.worried,
-.mascot-face.sleeping,
-.notch.alert .mascot-face { border-color: transparent; background: transparent; box-shadow: none; }
-.mascot-face.listening { animation: listeningPulse 1.8s ease-in-out infinite; }
-.mascot-face.listening .mascot-eyes .eye,
-.mascot-face.alert .mascot-eyes .eye,
-.notch.alert .mascot-eyes .eye { box-shadow: none; }
-.mascot-face.listening .mascot-body,
-.mascot-face.worried .mascot-body,
-.mascot-face.sleeping .mascot-body,
-.notch.alert .mascot-body { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18)); }
-.mascot-face.sleeping .mascot-eyes .eye { border-bottom-color: #303a3a; }
-.mascot-face.speaking .mascot-mouth { border-color: #566462; background: #b8c7c2; }
-.habit-eve-scene img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16)); }
-.habit-eve-eye { background: #303a3a; box-shadow: none; }
-
-@keyframes eveRest {
-  0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(.92) translateY(0); }
-  50% { transform: translateX(-50%) scaleX(1) scaleY(.92) translateY(-2px); }
-}
 
 @media (max-width: 640px) {
   .panel { width: calc(100vw - 8px); }
@@ -2418,323 +1839,13 @@ body {
 
 ::-webkit-scrollbar:horizontal { height: 0; }
 
-/* Prueba visual minimalista: grafito, piedra y salvia apagada. */
-:root {
-  --eve-ink: #111210;
-  --eve-panel: #151614;
-  --eve-card: #1c1e1b;
-  --eve-line: rgba(198, 203, 190, 0.12);
-  --eve-text: #e7e8e1;
-  --eve-muted: #9b9f95;
-  --eve-aqua: #aab6a1;
-  --eve-blue: #9ca9a6;
-  --eve-violet: #b2aa9d;
-}
-
-body { color: var(--eve-text); background: transparent; }
-.notch { background: #171815; border-color: #343730; }
-.notch:hover { background: #1c1e1a; border-color: #44483e; }
-.notch-status { color: #a6aa9f; }
-.status-dot { background: #aab99f; box-shadow: none; animation: none; }
-.notch.alert { border-color: #a99a7b; animation: none; }
-.notch.alert .status-dot { background: #c2aa79; animation: none; }
-.notch-alert-badge { color: #c9b58d; background: rgba(169, 154, 123, .1); border-color: rgba(169, 154, 123, .2); }
-
-.sidebar { background: #151614; border-right-color: #30322d; }
-.sidebar-header { border-bottom-color: #30322d; }
-.logo { color: #e0e3d9; font-weight: 600; }
-.close-btn { color: #81857c; }
-.close-btn:hover { color: #e7e8e1; background: #242621; }
-.nav-menu { padding: 12px 9px; }
-.nav-item {
-  min-height: 41px;
-  margin: 3px 0;
-  padding: 9px 11px;
-  gap: 11px;
-  border-radius: 9px;
-  color: #a5a99f;
-  transition: background .2s ease, color .2s ease;
-}
-.nav-item:hover { background: #20221e; }
-.nav-item.active {
-  background: #272a24;
-  box-shadow: inset 2px 0 #aab6a1;
-  color: #e5e8dd;
-}
-.nav-icon { width: 20px; height: 20px; display: grid; place-items: center; color: #999e93; }
-.nav-icon svg,
-.card-icon svg,
-.feature-empty-icon svg,
-.pc-capability-icon svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.nav-item.active .nav-icon { color: #c1cbb7; }
-.nav-text,
-.nav-item.active .nav-text,
-.nav-item:hover .nav-text { color: inherit; font-size: 12px; }
-
-.content { background: transparent; }
-.section-title,
-.dashboard-title { color: #e5e7df; }
-.section-title { font-size: 24px; }
-.section-eyebrow,
-.card-kicker,
-.idea-tag { color: #aab6a1; }
-.section-subtitle,
-.dashboard-subtitle,
-.card-detail,
-.soft-label { color: #9a9e94; }
-.card,
-.habit-idea,
-.focus-timer-card,
-.focus-intention-card,
-.focus-rhythm-card,
-.reminder-manager,
-.message-bubble,
-.chat-messages,
-.task-item,
-.task-input-wrapper input,
-.reminder-form input,
-.reminder-form select,
-.quick-input input,
-.chat-input input {
-  background: #1b1d19;
-  border-color: #32352e;
-}
-.card:hover,
-.habit-idea:hover { border-color: #555c4d; }
-.card-icon,
-.intention-icon { color: #bbc5b2; background: #282b24; border-color: #3b4035; }
-.quick-input button,
-.chat-input button,
-.task-input-wrapper button,
-.reminder-form button,
-.focus-primary-btn {
-  color: #171914;
-  background: #b4beaa;
-  box-shadow: none;
-}
-.quick-input button:hover,
-.chat-input button:hover,
-.task-input-wrapper button:hover,
-.reminder-form button:hover,
-.focus-primary-btn:hover { background: #c2cbb8; filter: none; }
-.shortcut-btn,
-.focus-preset,
-.focus-reset-btn { color: #b3b7ad; background: #20221e; border-color: #383b34; }
-.shortcut-btn:hover,
-.focus-preset.active { color: #e2e6dc; background: #2b2e27; border-color: #565c4e; }
-.message-avatar { color: #23251f; background: #bec7b7; font-size: 11px; font-weight: 700; }
-.message.user .message-avatar { color: #dadbd2; background: #41443c; }
-.message.user .message-bubble { color: #e4e5de; background: #33362f; border-color: #454940; }
-.message-time { color: #8c9086; }
-.chat-input input::placeholder,
-.quick-input input::placeholder { color: #777b72; }
-.task-check { border-color: #73796a; }
-.task-check:hover,
-.task-item.completed .task-check { background: #aab6a1; border-color: #aab6a1; }
-.focus-ring { background: conic-gradient(from -90deg, #aab6a1 var(--timer-progress), #30332d 0); box-shadow: none; }
-.focus-break .focus-ring { background: conic-gradient(from -90deg, #b2aa9d var(--timer-progress), #30332d 0); box-shadow: none; }
-.focus-running .focus-ring { animation: none; }
-.focus-running .focus-live-dot { background: #aab6a1; box-shadow: none; }
-.focus-mode-label,
-.focus-break .focus-mode-label { color: #b7c0ae; }
-.focus-ring-inner { background: #1a1c18; }
-.focus-intention-card,
-.focus-rhythm-card { background: #1b1d19; }
-.rhythm-orbit { border-color: #55594d; }
-.rhythm-orbit::before { border-color: #494d43; }
-.rhythm-orbit span,
-.rhythm-orbit i { background: #aeb8a4; box-shadow: none; }
-
-.feature-empty-card,
-.pc-overview,
-.settings-overview { max-width: 100%; }
-.feature-empty-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 470px;
-  min-height: 315px;
-  margin-top: 24px;
-  padding: 28px;
-  background: #1a1c18;
-  border: 1px solid #32352e;
-  border-radius: 16px;
-}
-.feature-empty-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 25px;
-  place-items: center;
-  color: #bbc5b2;
-  background: #282b24;
-  border: 1px solid #3b4035;
-  border-radius: 13px;
-}
-.feature-empty-icon svg { width: 25px; height: 25px; }
-.feature-empty-card h2,
-.pc-overview-heading h2,
-.settings-intro h2 { margin: 9px 0; color: #e4e6de; font-size: 20px; letter-spacing: -.025em; }
-.feature-empty-card p,
-.pc-overview-heading p,
-.settings-intro p { max-width: 390px; color: #9b9f95; font-size: 12px; line-height: 1.65; }
-.feature-status { display: inline-flex; margin-top: 21px; padding: 6px 10px; color: #b5baac; background: #252720; border: 1px solid #383b33; border-radius: 20px; font-size: 10px; }
-
-.pc-overview { margin-top: 5px; }
-.pc-overview-heading { margin-bottom: 22px; }
-.pc-capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-.pc-capabilities article { min-height: 160px; padding: 16px; background: #1b1d19; border: 1px solid #32352e; border-radius: 13px; }
-.pc-capability-icon { display: grid; width: 34px; height: 34px; margin-bottom: 18px; place-items: center; color: #bbc5b2; background: #282b24; border-radius: 10px; }
-.pc-capabilities h3 { margin-bottom: 6px; color: #e1e3db; font-size: 13px; }
-.pc-capabilities p { color: #969a90; font-size: 10px; line-height: 1.5; }
-
-.settings-intro { margin-bottom: 21px; }
-.settings-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 10px; padding: 16px 18px; background: #1b1d19; border: 1px solid #32352e; border-radius: 12px; }
-.settings-card-label { color: #aab6a1; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
-.settings-card h3 { margin: 5px 0; color: #e2e4dc; font-size: 13px; font-weight: 600; }
-.settings-card p { color: #969a90; font-size: 10px; }
-.palette-preview { display: flex; gap: 4px; }
-.palette-preview i { width: 16px; height: 16px; background: #252720; border: 1px solid #484b41; border-radius: 50%; }
-.palette-preview i:nth-child(2) { background: #5a5e52; }
-.palette-preview i:nth-child(3) { background: #aab6a1; }
-.palette-preview i:nth-child(4) { background: #e1e3db; }
-.settings-value,
-.privacy-indicator { color: #b5baac; font-size: 10px; }
-.privacy-indicator i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; background: #aab6a1; border-radius: 50%; }
-
-.mascot-eyes { transform: translateX(calc(-50% + var(--eye-shift, 0px))); transition: transform .22s ease; }
-.mascot-face .eye { transition: transform .2s ease; }
-.notch-hover-expand { display: none !important; }
-
-@media (max-width: 560px) {
-  .pc-capabilities { grid-template-columns: minmax(0, 1fr); }
-  .pc-capabilities article { min-height: 110px; }
-  .feature-empty-card { padding: 20px; }
-  .settings-card { padding: 14px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .mascot-body,
-  .mascot-eyes,
-  .mascot-face .eye { animation: none !important; transition: none !important; }
+  .eve-eyes * { animation: none !important; transition: none !important; }
 }
-
-/* Paleta revisada: negro limpio, blanco neutro y verde fresco. */
-:root {
-  --eve-ink: #080a08;
-  --eve-panel: #0d100d;
-  --eve-card: #141814;
-  --eve-line: rgba(205, 215, 202, .14);
-  --eve-text: #f2f5f0;
-  --eve-muted: #a3ada2;
-  --eve-aqua: #91d65a;
-  --eve-blue: #83c96b;
-  --eve-violet: #9bb88a;
-}
-
-.panel { background: linear-gradient(145deg, #090b09, #0d100d 68%, #10140f); border-color: #292e28; }
-.sidebar { background: #0d100d; border-right-color: #292e28; }
-.sidebar-header { border-bottom-color: #292e28; }
-.logo { color: #f0f3ed; }
-.nav-item { color: #a8b0a7; }
-.nav-item:hover { background: #191d18; }
-.nav-item.active { color: #f1f5ed; background: rgba(145, 214, 90, .12); box-shadow: inset 2px 0 #91d65a; }
-.nav-icon,
-.nav-item.active .nav-icon { color: #adb8a8; }
-.nav-item.active .nav-icon { color: #a9e47a; }
-.nav-item.active .nav-text { color: #f0f4ec; }
-.section-title,
-.dashboard-title { color: #f2f5f0; }
-.section-eyebrow,
-.card-kicker,
-.idea-tag { color: #a3db7b; }
-.section-subtitle,
-.dashboard-subtitle,
-.card-detail,
-.soft-label { color: #a3ada2; }
-.status-dot { background: #91d65a; }
-.notch { background: #090b09; border-color: #2c332a; }
-.notch:hover { background: #10130f; border-color: #485643; }
-.notch-status { color: #b2bab1; }
-.notch.alert .status-dot { background: #c9a76d; }
-.notch-alert-badge { color: #d6bd90; background: rgba(177, 144, 89, .1); border-color: rgba(177, 144, 89, .22); }
-
-.card,
-.habit-idea,
-.focus-timer-card,
-.focus-intention-card,
-.focus-rhythm-card,
-.reminder-manager,
-.message-bubble,
-.chat-messages,
-.task-item,
-.task-input-wrapper input,
-.reminder-form input,
-.reminder-form select,
-.quick-input input,
-.chat-input input { background: #141814; border-color: #2b302a; }
-.card:hover,
-.habit-idea:hover { border-color: #56664d; }
-.card-icon,
-.intention-icon,
-.feature-empty-icon,
-.pc-capability-icon { color: #b7d6a6; background: #1d251a; border-color: #34402e; }
-.quick-input button,
-.chat-input button,
-.task-input-wrapper button,
-.reminder-form button,
-.focus-primary-btn { color: #11170d; background: #9cde61; }
-.quick-input button:hover,
-.chat-input button:hover,
-.task-input-wrapper button:hover,
-.reminder-form button:hover,
-.focus-primary-btn:hover { background: #b0e97c; }
-.shortcut-btn,
-.focus-preset,
-.focus-reset-btn { color: #b7c0b4; background: #191d18; border-color: #343a31; }
-.shortcut-btn:hover,
-.focus-preset.active { color: #e9f4e1; background: rgba(145, 214, 90, .1); border-color: #59694e; }
-.message-avatar { color: #14200e; background: #a8dc7b; }
-.message.user .message-avatar { color: #e4e9e0; background: #343c31; }
-.message.user .message-bubble { color: #eef2eb; background: #20271d; border-color: #384332; }
-.message-time { color: #919b8e; }
-.task-check:hover,
-.task-item.completed .task-check { background: #91d65a; border-color: #91d65a; }
-.focus-ring { background: conic-gradient(from -90deg, #91d65a var(--timer-progress), #2c332a 0); }
-.focus-break .focus-ring { background: conic-gradient(from -90deg, #9bb88a var(--timer-progress), #2c332a 0); }
-.focus-mode-label,
-.focus-break .focus-mode-label { color: #acd58f; }
-.focus-intention-card,
-.focus-rhythm-card { background: #141814; }
-.rhythm-orbit,
-.rhythm-orbit::before { border-color: #45513d; }
-.rhythm-orbit span,
-.rhythm-orbit i { background: #9fda70; }
-.habit-progress-ring { background: conic-gradient(from -90deg, #91d65a var(--habit-progress), rgba(153, 170, 145, .17) 0); box-shadow: none; }
-.habit-eve-eye { background: #303a32; }
-.feature-empty-card,
-.pc-capabilities article,
-.settings-card { background: #141814; border-color: #2b302a; }
-.feature-status { color: #bad9a9; background: #1b2118; border-color: #384332; }
-.settings-card-label { color: #a3db7b; }
-.palette-preview i:nth-child(1) { background: #101310; }
-.palette-preview i:nth-child(2) { background: #555f50; }
-.palette-preview i:nth-child(3) { background: #91d65a; }
-.palette-preview i:nth-child(4) { background: #f2f5f0; }
-::-webkit-scrollbar-thumb { background: #343a31; }
-::-webkit-scrollbar-thumb:hover { background: #64775a; }
 
 /* El notch y el panel son una sola superficie que se despliega desde el borde. */
 .notch-wrapper {
-  height: 0;
+  min-height: 50px;
   z-index: 1002;
 }
 
@@ -2755,6 +1866,7 @@ body.panel-open .notch-wrapper { z-index: 1002; }
   border-radius: 0 0 21px 21px;
   background: #090b09;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+  cursor: pointer;
   transition: width .42s cubic-bezier(.2,.8,.2,1), height .42s cubic-bezier(.2,.8,.2,1), border-radius .35s ease, padding .35s ease, background .25s ease;
 }
 
@@ -2767,24 +1879,23 @@ body.panel-open .notch-wrapper { z-index: 1002; }
   align-items: flex-start;
   justify-content: flex-start;
   overflow: hidden;
-  border-color: #292e28;
-  border-radius: 0 0 22px 22px;
+  border-color: rgba(235, 239, 236, 0.09);
+  border-radius: 0 0 18px 18px;
   background: #0d100d;
-  box-shadow: 0 22px 64px rgba(0, 0, 0, .5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
 }
 
 .notch.expanded > .notch-mascot { margin-left: 16px; }
 .notch.expanded > .notch-status { margin-left: 9px; }
 .notch.expanded .notch-alert-badge { margin-left: auto; margin-right: 17px; }
 .notch.expanded > .notch-mascot { position: absolute; top: 0; left: 16px; margin: 0; }
-.notch.expanded > .notch-status { position: absolute; top: 14px; left: 83px; margin: 0; }
-.notch.expanded .notch-alert-badge { position: absolute; top: 8px; right: 17px; margin: 0; }
-.notch.expanded::after { content: ''; position: absolute; top: 45px; left: 0; right: 0; height: 1px; background: #292e28; pointer-events: none; }
+.notch.expanded > .notch-status,
+.notch.expanded .notch-alert-badge { display: none; }
 
 .panel,
 .panel.open {
   position: absolute;
-  top: 46px;
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
@@ -2825,11 +1936,11 @@ body.panel-open .notch-wrapper { z-index: 1002; }
 .reminder-manager-heading { margin-bottom: 0; }
 .reminder-manager-heading h2 { color: #e7ebe3; font-size: 12px; }
 .reminder-manager-heading p { max-width: 310px; overflow: hidden; color: #a3ada2; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.dashboard-reminder-time { color: #b5dc96; font-size: 16px; font-variant-numeric: tabular-nums; }
+.dashboard-reminder-time { color: var(--eve-green); font-size: 16px; font-variant-numeric: tabular-nums; }
 .reminder-details { margin-top: 10px; border-top: 1px solid #292e28; }
-.reminder-details summary { display: flex; align-items: center; justify-content: space-between; padding-top: 9px; color: #aab6a1; font-size: 10px; cursor: pointer; list-style: none; }
+.reminder-details summary { display: flex; align-items: center; justify-content: space-between; padding-top: 9px; color: var(--eve-muted); font-size: 10px; cursor: pointer; list-style: none; }
 .reminder-details summary::-webkit-details-marker { display: none; }
-.reminder-details summary::after { content: '+'; color: #b5dc96; font-size: 15px; }
+.reminder-details summary::after { content: '+'; color: var(--eve-green); font-size: 15px; }
 .reminder-details[open] summary::after { content: '−'; }
 .reminder-details .reminder-form { margin-top: 11px; }
 .reminder-details .reminder-list { max-height: 140px; overflow-y: auto; }
@@ -2880,51 +1991,44 @@ button { font-family: inherit; }
 .habit-overview-copy h2 { font-family: "Trebuchet MS", "Segoe UI", sans-serif; letter-spacing: -.035em; }
 
 :root {
-  --eve-aqua: #b8f34b;
-  --eve-blue: #a8dc48;
-  --eve-violet: #9fc46a;
+  --eve-aqua: #88FA80;
+  --eve-blue: #5edc56;
+  --eve-violet: #7ae072;
 }
-.status-dot { background: #b8f34b; }
-.nav-item.active { background: rgba(184, 243, 75, .12); box-shadow: inset 2px 0 #b8f34b; }
+.status-dot { background: var(--eve-accent-green); }
+.nav-item.active { background: rgba(136, 250, 128, .12); box-shadow: inset 2px 0 var(--eve-green); }
 .nav-item.active .nav-icon,
 .section-eyebrow,
 .card-kicker,
 .idea-tag,
-.settings-card-label { color: #b8e968; }
+.settings-card-label { color: var(--eve-green); }
 .quick-input button,
 .chat-input button,
 .task-input-wrapper button,
 .reminder-form button,
-.focus-primary-btn { background: #b8f34b; }
+.focus-primary-btn { background: var(--eve-green); }
 .quick-input button:hover,
 .chat-input button:hover,
 .task-input-wrapper button:hover,
 .reminder-form button:hover,
-.focus-primary-btn:hover { background: #c7fa67; }
-.focus-ring { background: conic-gradient(from -90deg, #b8f34b var(--timer-progress), #30352b 0); }
-.focus-break .focus-ring { background: conic-gradient(from -90deg, #a6c775 var(--timer-progress), #30352b 0); }
+.focus-primary-btn:hover { background: #b0ff9e; }
+.focus-ring { background: conic-gradient(from -90deg, var(--eve-green) var(--timer-progress), #30352b 0); }
+.focus-break .focus-ring { background: conic-gradient(from -90deg, var(--eve-green) var(--timer-progress), #30352b 0); }
 .task-item.completed .task-check,
-.task-check:hover { background: #b8f34b; border-color: #b8f34b; }
-.privacy-indicator i { background: #b8f34b; }
-.palette-preview i:nth-child(3) { background: #b8f34b; }
+.task-check:hover { background: var(--eve-green); border-color: var(--eve-green); }
+.privacy-indicator i { background: var(--eve-green); }
+.palette-preview i:nth-child(3) { background: var(--eve-green); }
 
-.sidebar-header { height: 58px; min-height: 58px; padding: 7px 12px; }
-.sidebar-header .notch-mascot { width: 48px; height: 42px; flex: 0 0 48px; }
-.sidebar-header .mascot-face { width: 48px; height: 42px; }
-.sidebar-header .mascot-body { top: -3px; width: 50px; height: 43px; }
-.sidebar-header .mascot-eyes { top: 14px; gap: 5px; }
-.sidebar-header .mascot-eyes .eye { width: 7px; height: 7px; }
+.sidebar-header { height: auto; min-height: 74px; padding: 10px 12px; justify-content: center; }
+.sidebar-header .close-btn { display: none; }
+.sidebar-header .notch-mascot .eve-notch-pill {
+  width: 40px;
+}
 .notch.expanded.mascot-in-sidebar > .notch-status { left: 22px; }
-
-.mascot-eyes { transform: translate(calc(-50% + var(--eye-shift, 0px)), var(--eye-shift-y, 0px)); }
-.mascot-body { transition: transform .42s cubic-bezier(.2,.8,.2,1), filter .3s; }
-.mascot-face { transition: transform .35s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .notch,
-  .panel,
-  .mascot-body,
-  .mascot-eyes { transition: none !important; }
+  .panel { transition: none !important; }
   .voice-wave i,
   .notch-voice-wave i { animation: none !important; }
 }
@@ -2949,7 +2053,7 @@ button { font-family: inherit; }
   background: #11120f;
   transition: border-color .2s, box-shadow .2s;
 }
-#inicio .quick-input:focus-within { border-color: #91ba37; box-shadow: 0 0 0 3px rgba(184, 243, 75, .08); }
+#inicio .quick-input:focus-within { border-color: var(--eve-green); box-shadow: 0 0 0 3px rgba(136, 250, 128, .08); }
 #inicio .quick-input input { min-width: 0; padding: 8px 0; border: 0; background: transparent; font-size: 14px; }
 #inicio .quick-input input:focus { border: 0; box-shadow: none; }
 #inicio .quick-input button {
@@ -2965,18 +2069,18 @@ button { font-family: inherit; }
 #inicio .quick-input .voice-button { border: 1px solid #35392f; background: #1b1d17; }
 #inicio .quick-input .voice-button svg { stroke: #dce5d3; }
 #inicio .quick-input .voice-button:hover,
-#inicio .quick-input .voice-button.is-listening { border-color: #b8f34b; background: rgba(184, 243, 75, .14); }
-#inicio .quick-input .voice-button.is-listening svg { stroke: #b8f34b; }
+#inicio .quick-input .voice-button.is-listening { border-color: var(--eve-green); background: rgba(136, 250, 128, .14); }
+#inicio .quick-input .voice-button.is-listening svg { stroke: var(--eve-green); }
 #inicio .quick-shortcuts { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
 #inicio .shortcut-btn { padding: 7px 10px; border-color: #30332c; border-radius: 18px; color: #b7bcb0; font-size: 10px; }
-#inicio .shortcut-btn:hover { border-color: #7e9d35; color: #d2ed9b; background: rgba(184, 243, 75, .08); }
+#inicio .shortcut-btn:hover { border-color: var(--eve-green); color: #d2ed9b; background: rgba(136, 250, 128, .08); }
 .voice-status { display: flex; min-height: 24px; align-items: center; gap: 9px; padding: 10px 11px 0; color: #c7d99e; font-size: 11px; }
 .voice-status[hidden] { display: none; }
 .voice-status.processing .voice-wave { display: none; }
 .voice-status button { margin-left: auto; padding: 3px 7px; border: 1px solid #373a31; border-radius: 12px; background: transparent; color: #aeb6a2; font: inherit; cursor: pointer; }
 .voice-status button[hidden] { display: none; }
 .voice-wave { display: flex; height: 18px; align-items: center; gap: 2px; }
-.voice-wave i { display: block; width: 2px; height: 5px; border-radius: 2px; background: #b8f34b; animation: voiceWave .72s ease-in-out infinite alternate; }
+.voice-wave i { display: block; width: 2px; height: 5px; border-radius: 2px; background: var(--eve-accent-green); animation: voiceWave .72s ease-in-out infinite alternate; }
 .voice-wave i:nth-child(2), .voice-wave i:nth-child(6) { animation-delay: .12s; }
 .voice-wave i:nth-child(3), .voice-wave i:nth-child(5) { animation-delay: .24s; }
 .voice-wave i:nth-child(4) { animation-delay: .34s; }
@@ -2985,24 +2089,22 @@ button { font-family: inherit; }
 .voice-hint.transcript-visible { max-height: 36px; overflow: hidden; color: #c1d890; line-height: 1.4; text-overflow: clip; white-space: normal; }
 .notch-voice-wave { display: none; height: 14px; align-items: center; gap: 2px; }
 .notch-voice-wave[hidden] { display: none; }
-.notch-voice-wave i { display: block; width: 2px; height: 4px; border-radius: 2px; background: #b8f34b; animation: voiceWave .62s ease-in-out infinite alternate; }
+.notch-voice-wave i { display: block; width: 2px; height: 4px; border-radius: 2px; background: var(--eve-accent-green); animation: voiceWave .62s ease-in-out infinite alternate; }
 .notch-voice-wave i:nth-child(2), .notch-voice-wave i:nth-child(4) { animation-delay: .15s; }
 .notch-voice-wave i:nth-child(3) { animation-delay: .3s; }
 .notch.voice-listening .notch-voice-wave { display: flex; }
 .notch.voice-listening .status-dot { display: none; }
-.notch.voice-listening .mascot-body { animation: eveListening 1.5s ease-in-out infinite; }
-.notch.voice-listening .mascot-eyes .eye { width: 9px; height: 9px; }
 .notch.voice-speaking .notch-voice-wave { display: flex; }
 .notch.voice-speaking .status-dot { display: none; }
 .notch-voice-button { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; padding: 0; border: 1px solid #35392f; border-radius: 50%; background: #151712; cursor: pointer; }
 .notch-voice-button svg { width: 13px; height: 13px; fill: none; stroke: #dce5d3; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .notch-voice-button:hover,
-.notch-voice-button.is-listening { border-color: #b8f34b; background: rgba(184, 243, 75, .13); }
+.notch-voice-button.is-listening { border-color: var(--eve-green); background: rgba(136, 250, 128, .13); }
 .notch-voice-button:hover svg,
-.notch-voice-button.is-listening svg { stroke: #b8f34b; }
+.notch-voice-button.is-listening svg { stroke: var(--eve-green); }
 .notch.expanded .notch-voice-button { display: none; }
-.notch.voice-listening .notch-voice-button { border-color: #b8f34b; }
-.notch.voice-listening .notch-voice-button svg { stroke: #b8f34b; }
+.notch.voice-listening .notch-voice-button { border-color: var(--eve-green); }
+.notch.voice-listening .notch-voice-button svg { stroke: var(--eve-green); }
 
 /* Inicio y Enfoque caben en la superficie fija del notch sin desplazamiento. */
 .content { overflow-y: auto; }
@@ -3063,6 +2165,172 @@ button { font-family: inherit; }
 #habitos .habit-idea-copy p { font-size: 8px; }
 #habitos .idea-duration { top: 7px; right: 7px; padding: 3px 5px; font-size: 8px; }
 
+/* Formulario de creación de hábitos */
+.habit-create-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+}
+.habit-create-form input[type="text"] {
+  flex: 1;
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary, #fff);
+  font-size: 14px;
+}
+.habit-create-form select,
+.habit-create-form input[type="number"] {
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary, #fff);
+  font-size: 13px;
+}
+#habitWeekdays {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#habitWeekdays label {
+  font-size: 12px;
+  color: var(--text-secondary, #aaa);
+  cursor: pointer;
+}
+#habitAddBtn {
+  padding: 8px 16px;
+  background: var(--eve-green);
+  color: #0a0a0f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#habitAddBtn:hover {
+  opacity: 0.85;
+}
+
+/* Lista de hábitos */
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.habit-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+.habit-item.completed {
+  opacity: 0.7;
+}
+.habit-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--eve-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--eve-green);
+  flex-shrink: 0;
+}
+.habit-check:hover {
+  background: rgba(136,250,128,0.12);
+}
+.habit-content {
+  flex: 1;
+}
+.habit-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary, #fff);
+}
+.habit-meta {
+  font-size: 12px;
+  color: var(--text-secondary, #aaa);
+  margin-top: 2px;
+}
+.habit-streak {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.habit-delete {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #aaa);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.habit-item:hover .habit-delete {
+  opacity: 1;
+}
+.habit-delete:hover {
+  color: #ff6b6b;
+  background: rgba(255,107,107,0.1);
+}
+.habit-ideas-container {
+  margin-top: 16px;
+}
+.habit-ideas-container[hidden] {
+  display: none;
+}
+
+/* Responsive para hábitos */
+@media (max-width: 768px) {
+  .habit-create-form {
+    padding: 10px;
+    gap: 6px;
+  }
+  .habit-create-form input[type="text"] {
+    min-width: 120px;
+    font-size: 13px;
+  }
+  .habit-item {
+    padding: 10px;
+  }
+  .habit-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 500px) {
+  .habit-create-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .habit-create-form input[type="text"],
+  .habit-create-form select,
+  .habit-create-form input[type="number"] {
+    width: 100%;
+  }
+  #habitWeekdays {
+    justify-content: center;
+  }
+}
+
 #tareas .task-list { max-height: calc(100% - 64px); overflow-y: auto; scrollbar-width: none; }
 #tareas .task-list::-webkit-scrollbar { display: none; }
 #micpc .pc-overview-heading { margin-bottom: 11px; }
@@ -3083,7 +2351,7 @@ button { font-family: inherit; }
 }
 .home-reply { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; padding: 12px 13px; border: 1px solid #292d25; border-radius: 13px; background: #10110e; animation: homeReplyIn .2s ease-out; }
 .home-reply[hidden] { display: none; }
-.home-reply-mark { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border-radius: 50%; background: #b8f34b; color: #1c2113; font-size: 11px; font-weight: 700; }
+.home-reply-mark { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border-radius: 50%; background: var(--eve-green); color: #1c2113; font-size: 11px; font-weight: 700; }
 .home-reply p { flex: 1; min-width: 0; margin: 2px 0 0; color: #e7eadf; font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
 .home-reply-toggle { flex: 0 0 25px; width: 25px; height: 25px; padding: 0; border: 1px solid #343a2e; border-radius: 7px; background: #181b14; color: #c3e77e; cursor: pointer; }
 .home-reply-toggle:hover { border-color: #8ca64f; background: #20251a; }
@@ -3100,131 +2368,7 @@ button { font-family: inherit; }
   #inicio .quick-shortcuts { gap: 6px; }
 }
 
-/* Diez expresiones del nuevo rostro: ojos carbón, gestos mínimos y sin neón. */
-.mascot-face.attentive .mascot-body { animation: eveRest 4s ease-in-out infinite; }
-.mascot-face.listening,
-.mascot-face.happy,
-.mascot-face.celebrating,
-.mascot-face.curious,
-.mascot-face.thinking,
-.mascot-face.speaking,
-.mascot-face.affectionate,
-.mascot-face.sleeping,
-.mascot-face.alert,
-.mascot-face.worried { animation: none; }
-
-.mascot-face.listening .mascot-body { animation: eveListening 1.5s ease-in-out infinite; }
-.mascot-face.listening .mascot-eyes .eye { width: 9px; height: 9px; }
-
-.mascot-face.happy .mascot-body { animation: eveHappy .9s ease-in-out 1; }
-.mascot-face.happy .mascot-eyes .eye,
-.mascot-face.celebrating .mascot-eyes .eye,
-.mascot-face.affectionate .mascot-eyes .eye {
-  width: 9px;
-  height: 8px;
-  margin-top: 1px;
-  background: transparent;
-  border: 0;
-  border-top: 2px solid #303a32;
-  border-radius: 50% 50% 0 0;
-}
-
-.mascot-face.celebrating .mascot-body { animation: eveCelebrate .48s cubic-bezier(.2,.8,.3,1.2) 3; }
-.mascot-face.celebrating::before,
-.mascot-face.celebrating::after {
-  content: '';
-  position: absolute;
-  z-index: 4;
-  display: block;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #b8f34b;
-  animation: eveConfetti .7s ease-in-out infinite alternate;
-}
-.mascot-face.celebrating::before { top: 4px; left: 2px; }
-.mascot-face.celebrating::after { top: 7px; right: 1px; animation-delay: .25s; }
-
-.mascot-face.curious .mascot-body { animation: eveCurious 1.6s ease-in-out infinite; }
-.mascot-face.curious .mascot-eyes .eye:first-child { width: 9px; height: 10px; }
-.mascot-face.curious .mascot-eyes .eye:last-child { width: 7px; height: 7px; }
-
-.mascot-face.thinking .mascot-body { animation: eveThinking 2.8s ease-in-out infinite; }
-.mascot-face.thinking .mascot-eyes { --eye-shift: -1px; --eye-shift-y: -1px; }
-.mascot-face.thinking .mascot-eyes .eye:last-child { height: 7px; }
-
-.mascot-face.speaking .mascot-body { animation: eveSpeaking 1.25s ease-in-out infinite; }
-.mascot-face.speaking .mascot-mouth {
-  display: block;
-  bottom: 7px;
-  width: 5px;
-  height: 4px;
-  border: 0;
-  border-radius: 50%;
-  background: #303a32;
-  animation: eveMouth .28s ease-in-out infinite alternate;
-}
-
-.mascot-face.affectionate .mascot-body { animation: eveAffectionate 1.7s ease-in-out infinite; }
-.mascot-face.affectionate::before {
-  content: '♥';
-  position: absolute;
-  z-index: 4;
-  top: 3px;
-  left: 0;
-  color: #9acb44;
-  font-size: 8px;
-  line-height: 1;
-  animation: eveConfetti 1s ease-in-out infinite alternate;
-}
-.mascot-face.affectionate::after { content: none; }
-
-.mascot-face.sleeping .mascot-body { animation: eveSleep 5s ease-in-out infinite; }
-.mascot-face.sleeping .mascot-eyes .eye {
-  width: 9px;
-  height: 3px;
-  margin-top: 3px;
-  background: #303a32;
-  border: 0;
-  border-radius: 99px;
-  animation: none;
-}
-.mascot-face.sleeping .pupil { display: none; }
-.mascot-face.sleeping::after {
-  content: 'z';
-  position: absolute;
-  top: 4px;
-  right: 3px;
-  color: #70796c;
-  font-size: 8px;
-  font-weight: 700;
-  animation: eveConfetti 1.6s ease-in-out infinite alternate;
-}
-
-.mascot-face.alert .mascot-body { animation: eveAlert 1s ease-in-out infinite; }
-.mascot-face.alert .mascot-eyes .eye { width: 8px; height: 10px; }
-.mascot-face.worried .mascot-body { animation: eveWorried 1.3s ease-in-out infinite; }
-.mascot-face.worried .mascot-eyes .eye:first-child { height: 7px; margin-top: 2px; }
-.mascot-face.worried .mascot-mouth { display: block; width: 5px; height: 4px; border: 1px solid #303a32; border-top: 0; border-radius: 0 0 50% 50%; }
-
-@keyframes eveListening { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92) translateY(0); } 50% { transform: translateX(-50%) scaleX(1.04) scaleY(.9) translateY(-1px); } }
-@keyframes eveHappy { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92); } 40% { transform: translateX(-50%) scaleX(1.07) scaleY(.86) translateY(-2px); } }
-@keyframes eveCelebrate { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92) translateY(0); } 45% { transform: translateX(-50%) scaleX(.94) scaleY(1.02) translateY(-4px); } 72% { transform: translateX(-50%) scaleX(1.06) scaleY(.86) translateY(1px); } }
-@keyframes eveCurious { 0%,100% { transform: translateX(-50%) rotate(0) scaleX(1) scaleY(.92); } 50% { transform: translateX(-50%) rotate(-3deg) scaleX(1.02) scaleY(.94) translateY(-1px); } }
-@keyframes eveThinking { 0%,100% { transform: translateX(-50%) rotate(0) scaleX(1) scaleY(.92); } 50% { transform: translateX(-50%) rotate(1.5deg) scaleX(.98) scaleY(.9); } }
-@keyframes eveSpeaking { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92); } 50% { transform: translateX(-50%) scaleX(1.02) scaleY(.95) translateY(-1px); } }
-@keyframes eveMouth { from { transform: translateX(-50%) scaleY(.65); } to { transform: translateX(-50%) scaleY(1.15); } }
-@keyframes eveAffectionate { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92) rotate(0); } 50% { transform: translateX(-50%) scaleX(1.04) scaleY(.95) rotate(-2deg); } }
-@keyframes eveSleep { 0%,100% { transform: translateX(-50%) scaleX(1.04) scaleY(.83) translateY(1px); } 50% { transform: translateX(-50%) scaleX(1.04) scaleY(.8) translateY(2px); } }
-@keyframes eveAlert { 0%,100% { transform: translateX(-50%) scaleX(1) scaleY(.92); } 50% { transform: translateX(-50%) scaleX(1.03) scaleY(.96) translateY(-1px); } }
-@keyframes eveWorried { 0%,100% { transform: translateX(-50%) rotate(0) scaleX(1) scaleY(.92); } 50% { transform: translateX(-50%) rotate(-1deg) scaleX(.99) scaleY(.9); } }
-@keyframes eveConfetti { from { opacity: .45; transform: translateY(1px); } to { opacity: 1; transform: translateY(-2px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .mascot-face *,
-  .mascot-face::before,
-  .mascot-face::after { animation: none !important; }
-}
+/* Eve Eyes maneja las expresiones; los keyframes antiguos se eliminan. */
 
 /* Silueta de gota que nace en el borde superior y progreso sobre su contorno. */
 .notch:not(.expanded),
@@ -3336,4 +2480,256 @@ button { font-family: inherit; }
   .notch.focus-complete .notch-shell,
   .notch.focus-complete .notch-focus-line { animation: none !important; }
   .notch-focus-line { transition: none; }
+}
+
+/* Identidad visual neutra; Eve Eyes conserva su verde definido localmente. */
+:root {
+  --eve-ink: #090b0a;
+  --eve-panel: #101211;
+  --eve-card: #151817;
+  --eve-line: rgba(235, 239, 236, 0.1);
+  --eve-text: #f4f6f4;
+  --eve-muted: #b6bcb8;
+  --eve-accent-green: #88fa80;
+  --eve-green: #f4f6f4;
+  --eve-aqua: #f4f6f4;
+  --eve-blue: #d7dcda;
+  --eve-violet: #c4cac6;
+  --text-primary: #f4f6f4;
+  --text-secondary: #b6bcb8;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--eve-text);
+}
+
+input,
+select,
+textarea,
+button { font-family: inherit; }
+
+.notch.expanded,
+.notch.expanded .panel,
+.notch.expanded .panel.open { background: var(--eve-ink); }
+
+.sidebar {
+  background: var(--eve-panel);
+  border-right-color: var(--eve-line);
+}
+.sidebar-mascot { width: 68px; height: 68px; }
+.sidebar-mascot-body {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+.sidebar-mascot-eyes { top: 23px; width: 61px; }
+#eveSidebarEyes svg > g[filter] { filter: none; }
+
+.nav-item { color: var(--eve-muted); }
+.nav-item:hover { background: rgba(255, 255, 255, 0.05); }
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 2px 0 var(--eve-text);
+  color: var(--eve-text);
+}
+.nav-item.active .nav-text,
+.nav-item:hover .nav-text { color: var(--eve-text); }
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--eve-text);
+}
+.nav-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.close-btn {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  color: var(--eve-text);
+}
+.close-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.close-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+.section-title,
+.dashboard-title,
+.content h1 { color: var(--eve-text); }
+.section-title,
+.content h1 { font-size: 26px; line-height: 1.2; }
+.content h2 { font-size: 17px; line-height: 1.35; }
+.content h3 { font-size: 15px; line-height: 1.4; }
+.dashboard-subtitle,
+.section-subtitle { font-size: 15px; color: var(--eve-muted); }
+.nav-text { color: var(--eve-muted); font-size: 14px; }
+.section-eyebrow,
+.card-kicker,
+.idea-tag,
+.settings-card-label { color: var(--eve-muted); font-size: 12px; }
+#panel .content .section-eyebrow { font-size: 12px; }
+.card-content h3 { font-size: 13px; }
+.card-detail,
+.voice-hint,
+.reminder-manager-heading p,
+.reminder-details summary,
+.habit-meta,
+.habit-streak,
+.habit-idea-copy p,
+.idea-duration,
+.message-time,
+.reminder-row-date,
+.reminder-empty { font-size: 12px; }
+.voice-hint,
+.reminder-manager-heading p,
+.reminder-details summary,
+.habit-meta,
+.habit-idea-copy p,
+.reminder-row-date,
+.reminder-empty { color: var(--eve-muted); }
+.reminder-manager-heading h2 { color: var(--eve-text); font-size: 16px; }
+.reminder-row-title { color: var(--eve-text); font-size: 13px; }
+
+.card,
+.reminder-manager,
+.reminder-row,
+.habit-item,
+.habit-create-form,
+.focus-timer-card,
+.focus-intention-card,
+.focus-rhythm-card,
+.settings-card,
+.pc-capabilities article {
+  border-color: var(--eve-line);
+  background: var(--eve-card);
+}
+
+.card-icon,
+.habit-item:hover { background: rgba(255, 255, 255, 0.06); }
+.card-icon { color: var(--eve-text); }
+.card:hover,
+.nav-item:hover { border-color: var(--eve-line); }
+.quick-input,
+.home-reply,
+.chat-container,
+.task-item,
+.habit-overview,
+.habit-idea,
+.feature-empty-card { background: var(--eve-card); }
+.reminder-source.google { color: var(--eve-muted); background: rgba(255, 255, 255, 0.06); }
+.voice-status,
+.voice-hint.transcript-visible { color: var(--eve-text); }
+
+.quick-input button,
+.chat-input button,
+.task-input-wrapper button,
+.reminder-form button,
+.focus-primary-btn,
+.focus-setup-start,
+#habitAddBtn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #252927;
+  color: var(--eve-text);
+}
+.quick-input button:hover,
+.chat-input button:hover,
+.task-input-wrapper button:hover,
+.reminder-form button:hover,
+.focus-primary-btn:hover,
+.focus-setup-start:hover,
+#habitAddBtn:hover { background: #303532; }
+#inicio .quick-input button svg,
+.notch-voice-button svg {
+  stroke: var(--eve-text);
+}
+#inicio .quick-input .voice-button,
+.notch-voice-button {
+  border-color: var(--eve-line);
+  background: #1a1d1b;
+}
+#inicio .quick-input .voice-button:hover,
+.notch-voice-button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: #252927;
+}
+#inicio .quick-input .voice-button.is-listening,
+.notch-voice-button.is-listening {
+  border-color: var(--eve-accent-green);
+  background: rgba(136, 250, 128, 0.14);
+}
+#inicio .quick-input .voice-button.is-listening:hover,
+.notch-voice-button.is-listening:hover { background: rgba(136, 250, 128, 0.2); }
+#inicio .quick-input .voice-button.is-listening svg,
+.notch-voice-button.is-listening svg { stroke: var(--eve-accent-green); }
+#inicio .quick-input:focus-within { border-color: #bfc5c1; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06); }
+#inicio .shortcut-btn,
+#inicio .shortcut-btn:hover { color: var(--eve-text); border-color: var(--eve-line); background: rgba(255, 255, 255, 0.04); }
+
+.focus-ring { background: conic-gradient(from -90deg, var(--eve-accent-green) var(--timer-progress), #303532 0); }
+.focus-break .focus-ring { background: conic-gradient(from -90deg, var(--eve-accent-green) var(--timer-progress), #303532 0); }
+.notch-focus-line,
+.notch[data-focus-phase="break"] .notch-focus-line { stroke: var(--eve-accent-green); }
+.notch.focus-running .status-dot,
+.notch[data-focus-phase="break"].focus-running .status-dot { background: var(--eve-accent-green); box-shadow: 0 0 7px rgba(136, 250, 128, 0.28); }
+.notch:not(.alert) .status-text { color: var(--eve-accent-green); }
+.notch:not(.expanded):hover .notch-shell path { fill: #000; }
+
+.panel :is(input, select, textarea) {
+  color: var(--eve-text);
+  border-color: var(--eve-line);
+}
+.panel :is(input, select, textarea)::placeholder { color: #969d99; }
+.panel :is(input, select, textarea):focus { border-color: #c3c9c5; outline-color: #c3c9c5; }
+.panel input[type="checkbox"],
+.panel input[type="radio"] { accent-color: #d9ddda; }
+.content p:not(.section-eyebrow):not(.card-kicker):not(.idea-tag),
+.content label,
+.content small,
+.content :is(.card-detail, .voice-hint, .reminder-row-date, .reminder-empty, .habit-meta, .habit-streak, .idea-duration) {
+  font-size: max(12px, 1em);
+  line-height: 1.45;
+}
+#panel .content p:not(.section-eyebrow):not(.card-kicker):not(.idea-tag),
+#panel .content label,
+#panel .content small { font-size: max(12px, 1em); }
+#habitos .habit-overview-copy h2 { font-size: 16px; }
+#habitos .section-subheading h2 { font-size: 17px; }
+#habitos .habit-overview-copy p,
+#habitos .habit-idea-copy p,
+#habitos .idea-duration { font-size: 12px; }
+#habitos .habit-idea-copy h3 { font-size: 15px; }
+
+@keyframes timerAura {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.14)); }
+}
+@keyframes focusFinish {
+  0%, 100% { filter: none; }
+  35%, 70% { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); }
+}
+
+@media (max-width: 650px) {
+  .section-title,
+  .content h1 { font-size: 24px; }
+  .nav-text { font-size: 13px; }
 }

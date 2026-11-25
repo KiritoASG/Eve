@@ -1,0 +1,60 @@
+/* eve-eyes.css — generado por tools/build.py (no editar a mano; edita el generador). */
+.eve-eyes{
+  --eve-green:#88FA80; --eve-black:#0A0B14;
+  --wt:1; --ring-sw:6; --ring-scale:1; --dot-scale:1;   /* parámetros que cambian por expresión */
+  --t-fade:.28s; --t-shape:.34s;                            /* velocidad de las transiciones */
+  display:block; line-height:0;
+}
+.eve-eyes[data-variant="notch"]{--wt:1.25}
+.eve-eyes svg{display:block;width:100%;height:auto;overflow:visible}
+.eve-notch-pill{background:#000;border-radius:999px;padding:3% 6%;box-sizing:border-box}
+
+/* Capas: todas ocultas salvo las del estado activo (fundido suave) */
+.eve-eyes .e-layer{opacity:0;transition:opacity var(--t-fade) ease}
+.eve-eyes .e-stroke{fill:none;stroke:var(--eve-green);stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(6px*var(--wt))}
+.eve-eyes .e-fill{fill:var(--eve-green)}
+.eve-eyes .l-ring{stroke-width:calc(var(--ring-sw)*1px*var(--wt));transition:opacity var(--t-fade) ease,stroke-width var(--t-shape) ease}
+.eve-eyes .e-ray{stroke-width:calc(4.5px*var(--wt))}
+.eve-eyes .e-shape{transform:scale(var(--ring-scale));transition:transform var(--t-shape) cubic-bezier(.34,1.4,.64,1)}
+.eve-eyes .l-dot{transform-box:fill-box;transform-origin:center;transform:scale(var(--dot-scale));transition:opacity var(--t-fade) ease,transform var(--t-shape) ease}
+.eve-eyes:is([data-expression="normal"],[data-expression="curiosa"],[data-expression="escuchando"],[data-expression="hablando"],[data-expression="sorprendida"]) .l-ring{opacity:1}
+.eve-eyes:is([data-expression="normal"],[data-expression="curiosa"],[data-expression="escuchando"],[data-expression="hablando"],[data-expression="sorprendida"]) .l-dot{opacity:1}
+.eve-eyes:is([data-expression="feliz"],[data-expression="muy-feliz"]) .l-up{opacity:1}
+.eve-eyes:is([data-expression="muy-feliz"],[data-expression="escuchando"]) .l-rays-l{opacity:1}
+.eve-eyes:is([data-expression="muy-feliz"],[data-expression="sorprendida"]) .l-rays-r{opacity:1}
+.eve-eyes:is([data-expression="pensando"]) .l-lid{opacity:1}
+.eve-eyes:is([data-expression="hablando"]) .l-bars{opacity:1}
+.eve-eyes:is([data-expression="dormida"]) .l-sleep{opacity:1}
+.eve-eyes:is([data-expression="dormida"]) .l-zz{opacity:1}
+.eve-eyes:is([data-expression="triste"]) .l-sad{opacity:1}
+.eve-eyes[data-expression="curiosa"]{--ring-sw:8.5;--ring-scale:1.06;--dot-scale:1.35}
+.eve-eyes[data-expression="sorprendida"]{--ring-sw:5;--ring-scale:1.14;--dot-scale:1.5}
+
+/* Parpadeo: aplasta solo el contorno y el brillo (CSS puro con .is-autoblink, o puntual con .is-blinking vía JS) */
+@keyframes eve-blink-auto{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+@keyframes eve-blink-once{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+.eve-eyes.is-autoblink .e-open{animation:eve-blink-auto 5.4s infinite}
+.eve-eyes.is-blinking .e-open{animation:eve-blink-once .2s ease-in-out}
+
+/* Reposo: respiración sutil */
+@keyframes eve-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.eve-eyes.is-breathing .e-breath{animation:eve-breathe 4.2s ease-in-out infinite}
+
+/* Habla: barras de audio */
+@keyframes eve-talk{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.eve-eyes .e-bar{transform-box:fill-box;transform-origin:50% 100%}
+.eve-eyes[data-expression="hablando"] .e-bar{animation:eve-talk .72s ease-in-out infinite}
+.eve-eyes[data-expression="hablando"] .e-bar:nth-child(2){animation-delay:-.18s}
+.eve-eyes[data-expression="hablando"] .e-bar:nth-child(3){animation-delay:-.36s}
+.eve-eyes[data-expression="hablando"] .e-bar:nth-child(4){animation-delay:-.54s}
+
+/* Detalles: Zz flotando y destellos con pulso */
+@keyframes eve-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes eve-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.eve-eyes[data-expression="dormida"] .l-zz{animation:eve-float 3s ease-in-out infinite}
+.eve-eyes:is([data-expression="muy-feliz"],[data-expression="escuchando"],[data-expression="sorprendida"]) :is(.l-rays-l,.l-rays-r){
+  transform-box:fill-box;transform-origin:center;animation:eve-pulse 1.4s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  .eve-eyes *{animation:none!important;transition-duration:.01s!important}
+}

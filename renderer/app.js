@@ -8,12 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Elementos del notch
   const notch = document.getElementById('notch');
   const panel = document.getElementById('panel');
-  const notchMascot = document.getElementById('notchMascot');
-  const notchStatus = notch.querySelector('.notch-status');
-  const sidebarHeader = panel.querySelector('.sidebar-header');
-  const appLogo = sidebarHeader.querySelector('.logo');
   const closeBtn = document.getElementById('closeBtn');
-  const mascotFace = document.getElementById('mascotFace');
   const statusText = document.getElementById('statusText');
   const alertBadge = document.getElementById('alertBadge');
   const alertText = document.getElementById('alertText');
@@ -452,18 +447,92 @@ document.addEventListener('DOMContentLoaded', () => {
   // Estado del panel
   let isPanelOpen = false;
   let isAlertActive = false;
-  const expressionStates = ['attentive', 'listening', 'happy', 'celebrating', 'curious', 'thinking', 'speaking', 'affectionate', 'sleeping', 'alert', 'worried'];
+
+  // Mapeo de expresiones antiguas (internas de Eve) a expresiones de Eve Eyes.
+  const expressionMap = {
+    'attentive':    'normal',
+    'listening':    'escuchando',
+    'happy':        'feliz',
+    'celebrating':  'muy-feliz',
+    'curious':      'curiosa',
+    'thinking':     'pensando',
+    'speaking':     'hablando',
+    'affectionate': 'feliz',
+    'sleeping':     'dormida',
+    'alert':        'sorprendida',
+    'worried':      'triste'
+  };
+
+  const oldExpressionStates = Object.keys(expressionMap);
   let currentExpression = 'attentive';
   let expressionTimeout = null;
   let lastInteractionAt = Date.now();
+  let isSpeakingMode = false;  // true mientras .speak(true) está activo
+
+  // Montar instancias de Eve Eyes
+  let notchEyes = null;
+  let panelEyes = null;
+  let sidebarEyes = null;
+
+  function initEveEyes() {
+    const notchContainer = document.getElementById('eveNotchEyes');
+    if (notchContainer) {
+      notchEyes = EveEyes.mount(notchContainer, {
+        variant: 'notch',
+        expression: 'normal',
+        autoBlink: true,
+        breathing: false
+      });
+    }
+    const panelContainer = document.getElementById('evePanelEyes');
+    if (panelContainer) {
+      panelEyes = EveEyes.mount(panelContainer, {
+        variant: 'full',
+        expression: 'normal',
+        autoBlink: true,
+        breathing: true
+      });
+    }
+    const sidebarContainer = document.getElementById('eveSidebarEyes');
+    if (sidebarContainer) {
+      sidebarEyes = EveEyes.mount(sidebarContainer, {
+        variant: 'full',
+        expression: 'normal',
+        autoBlink: true,
+        breathing: true
+      });
+    }
+  }
 
   function setMascotExpression(expression = 'attentive', duration = 0) {
-    const nextExpression = expressionStates.includes(expression) ? expression : 'attentive';
+    const nextExpression = oldExpressionStates.includes(expression) ? expression : 'attentive';
     if (expressionTimeout) clearTimeout(expressionTimeout);
     expressionTimeout = null;
     currentExpression = nextExpression;
-    mascotFace.classList.remove(...expressionStates);
-    mascotFace.classList.add(nextExpression);
+
+    const eveName = expressionMap[nextExpression] || 'normal';
+
+    // Si la expresión es "speaking", usar .speak(true) para que recuerde el estado previo.
+    if (nextExpression === 'speaking') {
+      if (notchEyes) notchEyes.speak(true);
+      if (panelEyes) panelEyes.speak(true);
+      if (sidebarEyes) sidebarEyes.speak(true);
+      isSpeakingMode = true;
+    } else if (isSpeakingMode && nextExpression !== 'speaking') {
+      // Salir del modo hablando si cambiamos a otra expresión
+      if (notchEyes) notchEyes.speak(false);
+      if (panelEyes) panelEyes.speak(false);
+      if (sidebarEyes) sidebarEyes.speak(false);
+      isSpeakingMode = false;
+      // Establecer la expresión real
+      if (notchEyes) notchEyes.set(eveName);
+      if (panelEyes) panelEyes.set(eveName);
+      if (sidebarEyes) sidebarEyes.set(eveName);
+    } else {
+      if (notchEyes) notchEyes.set(eveName);
+      if (panelEyes) panelEyes.set(eveName);
+      if (sidebarEyes) sidebarEyes.set(eveName);
+    }
 
     if (duration > 0) {
       expressionTimeout = setTimeout(() => {
@@ -489,21 +558,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, 15000);
 
-  // Eve mira alrededor de vez en cuando mientras está en reposo.
-  function scheduleEyeGlance() {
-    setTimeout(() => {
-      const isBusy = isPanelOpen || notch.matches(':hover') ||
-        currentExpression !== 'attentive';
-
-      if (!isBusy) {
-        const direction = Math.random() < 0.5 ? '-1.5px' : '1.5px';
-        mascotFace.style.setProperty('--eye-shift', direction);
-        setTimeout(() => mascotFace.style.setProperty('--eye-shift', '0px'), 420);
-      }
-      scheduleEyeGlance();
-    }, 3200 + Math.random() * 3000);
+  // Inicializar Eve Eyes cuando el DOM esté listo
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEveEyes);
+  } else {
+    initEveEyes();
   }
-  scheduleEyeGlance();
   let alertTimer = null;
 
   // ============================================
@@ -574,7 +634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     focusRhythm.innerHTML = `${focusWorkMinutes} <small>min</small> <i>·</i> ${focusBreakMinutes} <small>min</small>`;
     if (state.justFinishedPhase) statusText.textContent = `${state.justFinishedPhase === 'work' ? 'Foco' : 'Descanso'} 00:00`;
     else if (state.sessionStarted) statusText.textContent = `${state.running ? (state.phase === 'work' ? 'Foco' : 'Descanso') : 'Pausa'} ${minutes}:${seconds}`;
-    else if (/^(?:Foco|Enfoque|Descanso|Pausa) \d{2}:\d{2}$/.test(statusText.textContent)) statusText.textContent = 'Listo';
+    else if (/^(?:Foco|Enfoque|Descanso|Pausa) \d{2}:\d{2}$/.test(statusText.textContent)) statusText.textContent = 'Lista';
   }
 
   focusStartBtn.addEventListener('click', () => {
@@ -617,9 +677,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const reminderDetails = document.querySelector('.reminder-details');
     if (reminderDetails) reminderDetails.open = false;
     registerMascotInteraction();
-    sidebarHeader.insertBefore(notchMascot, appLogo);
-    appLogo.hidden = true;
-    notch.classList.add('mascot-in-sidebar');
     panel.classList.add('open');
     notch.classList.add('expanded');
     document.body.classList.add('panel-open');
@@ -638,16 +695,11 @@ document.addEventListener('DOMContentLoaded', () => {
     isPanelOpen = false;
     panel.classList.remove('open');
     notch.classList.remove('expanded');
-    mascotFace.style.setProperty('--eye-shift', '0px');
-    mascotFace.style.setProperty('--eye-shift-y', '0px');
-    notch.insertBefore(notchMascot, notchStatus);
-    appLogo.hidden = false;
-    notch.classList.remove('mascot-in-sidebar');
     document.body.classList.remove('panel-open');
     setMascotExpression(isAlertActive ? 'alert' : 'attentive');
     const transientNotchStatus = ['Anotado', 'A enfocarse', 'Eve respondió'];
     if (!isAlertActive && !transientNotchStatus.includes(statusText.textContent)) {
-      statusText.textContent = 'Listo';
+      statusText.textContent = 'Lista';
     }
     // Deshabilitar mouse events al cerrar (clicks pasan al escritorio)
     setMouseEvents(false);
@@ -659,16 +711,6 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.addEventListener('pointermove', (event) => {
     if (!isPanelOpen) return;
     registerMascotInteraction();
-    const bounds = mascotFace.getBoundingClientRect();
-    const horizontal = Math.max(-3, Math.min(3, (event.clientX - (bounds.left + bounds.width / 2)) / 30));
-    const vertical = Math.max(-1.5, Math.min(1.5, (event.clientY - (bounds.top + bounds.height / 2)) / 42));
-    mascotFace.style.setProperty('--eye-shift', `${horizontal.toFixed(1)}px`);
-    mascotFace.style.setProperty('--eye-shift-y', `${vertical.toFixed(1)}px`);
-  });
-
-  panel.addEventListener('pointerleave', () => {
-    mascotFace.style.setProperty('--eye-shift', '0px');
-    mascotFace.style.setProperty('--eye-shift-y', '0px');
   });
 
   // El notch funciona como interruptor del panel.
@@ -721,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     notch.classList.remove('alert');
     if (currentExpression === 'alert') setMascotExpression('attentive');
     if (!isPanelOpen) {
-      statusText.textContent = 'Listo';
+      statusText.textContent = 'Lista';
     }
     if (alertTimer) {
       clearTimeout(alertTimer);
@@ -851,13 +893,13 @@ document.addEventListener('DOMContentLoaded', () => {
         : /enfo|pomodoro|concentr/.test(normalized) ? 'A enfocarse' : 'Eve respondió';
       statusText.textContent = briefStatus;
       setTimeout(() => {
-        if (activeStreams.size === 0 && !voiceActive && statusText.textContent === briefStatus) statusText.textContent = 'Listo';
+        if (activeStreams.size === 0 && !voiceActive && statusText.textContent === briefStatus) statusText.textContent = 'Lista';
       }, 2600);
     } else {
       setMascotExpression('worried', 1800);
       statusText.textContent = 'Error';
       setTimeout(() => {
-        if (activeStreams.size === 0) statusText.textContent = 'Listo';
+        if (activeStreams.size === 0) statusText.textContent = 'Lista';
       }, 3000);
     }
   }
@@ -1076,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       statusText.textContent = 'Escuchando';
     } else {
       if (currentExpression === 'listening') setMascotExpression('attentive');
-      if (statusText.textContent === 'Escuchando') statusText.textContent = 'Listo';
+      if (statusText.textContent === 'Escuchando') statusText.textContent = 'Lista';
     }
   }
 
@@ -1132,7 +1174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function submitVoiceRecording(chunks, sampleRate) {
     if (!chunks.length || !heardSpeech) {
       voiceFinalizing = false;
-      statusText.textContent = 'Listo';
+      statusText.textContent = 'Lista';
       showVoiceMessage('No te escuché; inténtalo otra vez');
       return;
     }
@@ -1153,7 +1195,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]);
       const transcript = String(result?.text || '').trim();
       if (!transcript) {
-        statusText.textContent = 'Listo';
+        statusText.textContent = 'Lista';
         showVoiceMessage('No entendí lo que dijiste');
         return;
       }

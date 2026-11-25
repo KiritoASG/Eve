@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eve - Asistente</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/eve-eyes/css/eve-eyes.css">
 </head>
 <body>
   <!-- NOTCH: Siempre visible en la parte superior -->
@@ -17,23 +18,12 @@
         <path class="notch-focus-line" id="notchFocusLine" d="M0 0V20Q0 40 20 40H200Q220 40 220 20V0" pathLength="100" />
       </svg>
       <div class="notch-mascot" id="notchMascot">
-        <div class="mascot-face attentive" id="mascotFace">
-          <img class="mascot-body" src="assets/eve/eve-body.svg" alt="">
-          <div class="mascot-eyes">
-            <div class="eye left-eye">
-              <div class="pupil"></div>
-            </div>
-            <div class="eye right-eye">
-              <div class="pupil"></div>
-            </div>
-          </div>
-          <div class="mascot-mouth" id="mascotMouth"></div>
-        </div>
+        <div class="eve-notch-pill"><div id="eveNotchEyes"></div></div>
       </div>
       <div class="notch-status">
         <span class="status-dot" id="statusDot"></span>
         <span class="notch-voice-wave" id="notchVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="status-text" id="statusText">Listo</span>
+        <span class="status-text" id="statusText">Lista</span>
       </div>
       <button class="notch-voice-button" id="notchVoiceBtn" type="button" aria-label="Hablar con Eve sin abrir el panel" title="Hablar con Eve">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
@@ -46,8 +36,13 @@
       <div class="panel" id="panel">
     <nav class="sidebar">
       <div class="sidebar-header">
-        <span class="logo">Eve</span>
-        <button class="close-btn" id="closeBtn" title="Cerrar panel">✕</button>
+        <div class="sidebar-mascot" id="sidebarMascot">
+          <img class="sidebar-mascot-body" src="assets/eve/eve-sidebar-body.svg" alt="Eve" />
+          <div class="sidebar-mascot-eyes" id="eveSidebarEyes"></div>
+        </div>
+        <button class="close-btn" id="closeBtn" type="button" title="Cerrar panel" aria-label="Cerrar panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </div>
       <ul class="nav-menu">
         <li class="nav-item active" data-section="inicio">
@@ -216,7 +211,7 @@
           </div>
           <div class="habit-eve-scene" aria-hidden="true">
             <img src="assets/eve/eve-body.svg" alt="">
-            <span class="habit-eve-eye left"></span><span class="habit-eve-eye right"></span>
+            <div id="evePanelEyes" class="eve-panel-eyes"></div>
             <span class="habit-orbit orbit-one"></span><span class="habit-orbit orbit-two"></span>
           </div>
         </div>
@@ -333,6 +328,7 @@
     </div>
   </div>
 
+  <script src="../assets/eve-eyes/js/eve-eyes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
