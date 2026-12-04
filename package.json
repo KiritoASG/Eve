@@ -13,7 +13,7 @@
     "pet"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "electron": "^28.0.0"
   },
